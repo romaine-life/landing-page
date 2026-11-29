@@ -2,7 +2,7 @@
 
 Simple static landing page for romaine.life (apex domain). Lists all apps with links and GitHub repo icons.
 
-Served from AKS (namespace `landing-page`) by a Node+Express container that static-serves `frontend/`. Apex DNS (`romaine.life`) and the Envoy Gateway / cert-manager wiring live in infra-bootstrap; the per-app routing manifests (HTTPRoute, XListenerSet, Certificate, Deployment, Service) live in `k8s/` here.
+Served from AKS (namespace `landing-page`) by a Node+Express container that static-serves `frontend/`. Apex DNS (`romaine.life`) and the Envoy Gateway / cert-manager wiring live in infra-bootstrap; the per-app routing manifests (HTTPRoute, ListenerSet, Certificate, Deployment, Service) live in `k8s/` here.
 
 ## Change Log
 
