@@ -14,6 +14,9 @@ spec:
     - group: gateway.networking.x-k8s.io
       kind: XListenerSet
       name: landing-page
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: landing-page
   rules:
     - backendRefs:
         - group: ""
