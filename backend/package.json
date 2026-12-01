@@ -9,7 +9,7 @@
     "test": "node --test server.test.js"
   },
   "dependencies": {
-    "@romaine-life/fzt-browser": "0.1.185",
+    "@romaine-life/fzt-browser": "0.1.186",
     "@romaine-life/logline": "0.1.6",
     "express": "^4.22.2"
   },
