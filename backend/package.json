@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@romaine-life/fzt-browser": "0.1.185",
-    "@romaine-life/logline": "0.1.5",
+    "@romaine-life/logline": "0.1.6",
     "express": "^4.22.2"
   },
   "engines": {
