@@ -9,7 +9,7 @@
     "test": "node --test server.test.js"
   },
   "dependencies": {
-    "@ordos/logline": "0.1.9",
+    "@ordos/logline": "0.1.10",
     "@romaine-life/fzt-browser": "0.1.203",
     "express": "^4.22.2"
   },
