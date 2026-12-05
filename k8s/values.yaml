@@ -1,5 +1,5 @@
 # The image by tag and digest, rewritten by the suite's pin PR on each release.
-image: romainecr.azurecr.io/landing-page:v1.0.134@sha256:2c6c35abd99286b46568c4a556d5a00e372ba810e99a88a4d7a2d3c2421ee6bd
+image: romainecr.azurecr.io/landing-page:v1.0.135@sha256:1ba55ca85919e0da80481c88a5327261d34d2139335dd8af0d3ee6005c836a64
 imagePullPolicy: IfNotPresent
 
 replicas: 1
