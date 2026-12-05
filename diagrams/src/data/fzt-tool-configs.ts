@@ -42,7 +42,7 @@ const FRONTEND_FULL: LayerItem[] = [
 export const toolConfigs: ToolConfig[] = [
   {
     name: 'fzt-automate',
-    repo: 'romaine-life/fzt-automate',
+    repo: 'ordos/fzt-automate',
     description: 'Shell automation. YAML menu → fzt engine → shell function execution.',
     providers: [{ label: 'YAML loader', description: 'Static menu from at-menu/root.yaml' }],
     style: STYLE_TERMINAL,

@@ -39,7 +39,7 @@ type ToolRow = {
 const tools: ToolRow[] = [
   {
     name: 'fzt-automate',
-    repo: 'romaine-life/fzt-automate',
+    repo: 'ordos/fzt-automate',
     cells: {
       'renderers': { repo: 'fzt-terminal', label: 'terminal' },
       'frontend-palette': { repo: 'fzt-frontend' },
@@ -105,11 +105,11 @@ const tools: ToolRow[] = [
 
 // Group columns by repo for header
 const COL_GROUPS = [
-  { label: 'Renderers', repo: 'romaine-life/fzt', cols: ['renderers'], color: '#64748b' },
-  { label: 'Frontend', repo: 'romaine-life/fzt-frontend', cols: ['frontend-palette', 'frontend-identity', 'frontend-actions'], color: '#f59e0b' },
+  { label: 'Renderers', repo: 'ordos/fzt', cols: ['renderers'], color: '#64748b' },
+  { label: 'Frontend', repo: 'ordos/fzt-frontend', cols: ['frontend-palette', 'frontend-identity', 'frontend-actions'], color: '#f59e0b' },
   { label: 'Style', repo: 'nelsong6/fzt-style', cols: ['style-palette', 'style-font', 'style-crt'], color: '#f472b6' },
-  { label: 'Providers', repo: 'romaine-life/fzt', cols: ['providers'], color: '#a78bfa' },
-  { label: 'Engine', repo: 'romaine-life/fzt', cols: ['engine-scorer', 'engine-tree'], color: '#38bdf8' },
+  { label: 'Providers', repo: 'ordos/fzt', cols: ['providers'], color: '#a78bfa' },
+  { label: 'Engine', repo: 'ordos/fzt', cols: ['engine-scorer', 'engine-tree'], color: '#38bdf8' },
 ]
 
 export default function FztMatrixView() {

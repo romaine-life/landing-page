@@ -2,9 +2,9 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { Logger, redact } from '@romaine-life/logline';
+import { Logger, redact } from '@ordos/logline';
 
-// The backend's log: the estate's one log line (romaine-life/logline, AHT-204) on stdout,
+// The backend's log: the estate's one log line (ordos/logline, AHT-204) on stdout,
 // which the cluster ships. A message is fixed text; what varies goes in fields, and text
 // from outside the program (an error) goes through redact.
 const log = Logger.stream(process.stdout);

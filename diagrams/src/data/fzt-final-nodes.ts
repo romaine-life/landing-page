@@ -15,15 +15,15 @@ const COL = { engine: 0, eco: 380, tools: 800 }
 const ROW = { r0: 0, r1: 120, r2: 240, r3: 360, r4: 480 }
 
 export const fztFinalNodes: FztFinalNode[] = [
-  // ── romaine-life/fzt — the engine ────────────────────────────────
+  // ── ordos/fzt — the engine ────────────────────────────────
   {
     id: 'repo-fzt',
     type: 'fzt-final',
     position: { x: COL.engine - 10, y: ROW.r0 - 50 },
     data: {
-      label: 'romaine-life/fzt',
+      label: 'ordos/fzt',
       description: 'Pure engine. No rendering, no style, no frontend. Library + scorer CLI.',
-      repo: 'romaine-life/fzt',
+      repo: 'ordos/fzt',
       category: 'engine',
     },
   },
@@ -52,15 +52,15 @@ export const fztFinalNodes: FztFinalNode[] = [
     data: { label: 'fzt.exe', description: 'echo lines | fzt "query" → ranked output. No TUI.', category: 'binary' },
   },
 
-  // ── romaine-life/fzt-terminal — Nelson's ecosystem ───────────────
+  // ── ordos/fzt-terminal — Nelson's ecosystem ───────────────
   {
     id: 'repo-eco',
     type: 'fzt-final',
     position: { x: COL.eco - 10, y: ROW.r0 - 50 },
     data: {
-      label: 'romaine-life/fzt-terminal',
+      label: 'ordos/fzt-terminal',
       description: 'Your ecosystem. Renderers, style, frontend behavior, web assets. Imports fzt.',
-      repo: 'romaine-life/fzt-terminal',
+      repo: 'ordos/fzt-terminal',
       category: 'ecosystem',
     },
   },
@@ -88,7 +88,7 @@ export const fztFinalNodes: FztFinalNode[] = [
     id: 'tool-automate',
     type: 'fzt-final',
     position: { x: COL.tools, y: ROW.r0 },
-    data: { label: 'fzt-automate', description: 'Shell automation. YAML menu → pick → execute.', repo: 'romaine-life/fzt-automate', category: 'tool' },
+    data: { label: 'fzt-automate', description: 'Shell automation. YAML menu → pick → execute.', repo: 'ordos/fzt-automate', category: 'tool' },
   },
   {
     id: 'tool-picker',

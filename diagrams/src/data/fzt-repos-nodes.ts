@@ -15,16 +15,16 @@ const REPO = { fzt: 0, style: 350, frontend: 650, renderers: 1000, tools: 1400 }
 const ROW = { label: -40, r0: 40, r1: 160, r2: 280, r3: 400, r4: 520, r5: 640 }
 
 export const fztReposNodes: FztReposNode[] = [
-  // ── Repo: romaine-life/fzt ───────────────────────────────────────
+  // ── Repo: ordos/fzt ───────────────────────────────────────
   // The engine. Scorer + tree + interaction + providers + rendering infra.
   {
     id: 'repo-fzt',
     type: 'fzt-repos',
     position: { x: REPO.fzt - 20, y: ROW.label },
     data: {
-      label: 'romaine-life/fzt',
+      label: 'ordos/fzt',
       description: 'The engine. Scorer, tree structure, interaction, providers, rendering infra. No binary — you import it.',
-      repo: 'romaine-life/fzt',
+      repo: 'ordos/fzt',
       category: 'repo-boundary',
     },
   },
@@ -112,15 +112,15 @@ export const fztReposNodes: FztReposNode[] = [
     },
   },
 
-  // ── Repo: romaine-life/fzt-frontend ──────────────────────────────
+  // ── Repo: ordos/fzt-frontend ──────────────────────────────
   {
     id: 'repo-frontend',
     type: 'fzt-repos',
     position: { x: REPO.frontend - 20, y: ROW.label },
     data: {
-      label: 'romaine-life/fzt-frontend',
+      label: 'ordos/fzt-frontend',
       description: 'Shared frontend behavior: command palette, identity, action routing. The contract your tools implement.',
-      repo: 'romaine-life/fzt-frontend',
+      repo: 'ordos/fzt-frontend',
       category: 'repo-boundary',
     },
   },
