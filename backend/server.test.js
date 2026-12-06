@@ -16,5 +16,5 @@ test('the source self-test passes and writes only the standard log line', () => 
   const entry = parse(lines[0]);
   assert.equal(entry.level, 'info');
   assert.equal(entry.message, 'landing-page self-test passed');
-  assert.deepEqual(Object.fromEntries(entry.fields), { routes: '7' });
+  assert.deepEqual(Object.fromEntries(entry.fields), { routes: '9' });
 });

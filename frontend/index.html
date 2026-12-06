@@ -4,569 +4,65 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>romaine.life</title>
-  <meta name="description" content="Nelson's home estate: personal software built mostly by AI agents, and the road to ordos.">
-  <meta name="theme-color" content="#0f1a0f">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="home">
-<main>
-
-<header class="top">
-  <span class="eyebrow">Personal software, one user · updated 5 December 2026</span>
-  <h1>romaine.life <span class="amp">&amp;</span> ordos</h1>
-  <p class="lede">Nelson's home estate: a self-hosted software organization with one user in it, built mostly by AI agents working from his written-down intent. This page covers what it is, what you can try, why it exists, and the phases it went through on the way to ordos, every redesign included.</p>
-  <nav class="toc" aria-label="Sections">
-    <a href="#synopsis">1 Synopsis</a>
-    <a href="#try">2 Try it</a>
-    <a href="#repos">3 Repos</a>
-    <a href="#philosophy">4 Philosophy</a>
-    <a href="#phases">5 Phases and progress</a>
-    <a href="#tally">6 Final tally</a>
-  </nav>
-</header>
-
-<section class="part" id="synopsis">
-  <header><span class="eyebrow">1</span><h2>Synopsis</h2></header>
-  <div class="col stack">
-    <p>romaine.life is everything Nelson runs for himself. That means 181 repositories on his own Forgejo (a self-hosted git forge), a Kubernetes cluster in the house, a NAS, four home PCs, a phone, the house's lights, a treadmill's console and a hexaphonic guitar pickup. There's a workout tracker built around his own 17-day training cycle, a TV-show rotation player, a mail client, a guitar tuner, a Slay the Spire 2 stats mod, and the terminal, menus and Claude harness he works in all day.</p>
-    <p>None of it is built for anyone else. Nelson calls this <em>personal software</em>: software designed for one person. It became practical because agents can now do most of the building and upkeep. Behind it is a whole software organization with one person in it. It has CI, signed releases, a package manager, a merge queue, an issue tracker, a knowledge base of his decisions, and journals of his reasoning, so that an agent that isn't him can carry out what he means.</p>
-    <p>Where it's heading is <strong>ordos</strong>. Every app and tool of his that lives in the terminal gets compiled into one program, <span class="mono">ordos.exe</span>. Every running process is a copy of it started in a role, the way Chrome runs many copies of itself. It's named after the planet from the PC game Dune II. Nelson calls it a world: a place with rules, where his apps are capabilities of the world and not separate products that happen to share a screen.</p>
-    <p>Where it stands today: ordos reached all four home PCs on the night of 4 December as v0.1.7. On 5 December the last of the world's Go was ported to Rust and the versioning model was reset. A final cleanup and onboarding session is under way, and this page gets its final numbers when that session is done.</p>
-  </div>
-  <div class="facts" role="list">
-    <div class="fact" role="listitem"><b>181</b><span>repositories under OpenTofu on Forgejo: 87 in the ordos organization, 60 in romaine-life and 34 kept private to Nelson (13 of them archived)</span></div>
-    <div class="fact" role="listitem"><b>49</b><span>roles in one ordos.exe in the final pre-cutover build (each app, tool and core piece is a role)</span></div>
-    <div class="fact" role="listitem"><b>~231k</b><span>lines of Go source measured for the Rust port on 1 December, plus ~112k lines of tests</span></div>
-    <div class="fact" role="listitem"><b>4 days</b><span>from "the terminal is a world" (1 December) to ordos running on every home PC (4 December)</span></div>
-  </div>
-</section>
-
-<section class="part" id="try">
-  <header><span class="eyebrow">2</span><h2>Try it</h2></header>
-  <p class="col note">Most of the estate lives in Nelson's terminal and the house. These are the parts that open in a browser for anyone.</p>
-  <div class="projects">
-    <article class="project">
-      <h3><a href="/string-box/">String Box: the board in 3D</a></h3>
-      <p>A six-channel receiver for a hexaphonic guitar pickup: every string gets its own preamp and converter. The board in 3D, then how it works.</p>
-      <span class="src">source <a href="https://forgejo.romaine.life/romaine-life/landing-page">landing-page</a></span>
-    </article>
-    <article class="project">
-      <h3><a href="/hearing/">Hearing a tone</a></h3>
-      <p>How sound becomes notes, in three interactive sections with sound: the ear splitting a tone by frequency, the pitch the brain finds, and why two notes rub.</p>
-      <span class="src">source <a href="https://forgejo.romaine.life/romaine-life/landing-page">landing-page</a></span>
-    </article>
-    <article class="project">
-      <h3><a href="/fzh/">Fuzzy finder showcase</a></h3>
-      <p>fzt, his fuzzy finder with hierarchical navigation, running in the browser: type to search, arrow keys to move, Enter to drill in.</p>
-      <span class="src">source <a href="https://forgejo.romaine.life/ordos/fzt">fzt</a> · <a href="https://forgejo.romaine.life/romaine-life/fzt-browser">fzt-browser</a></span>
-    </article>
-    <article class="project">
-      <h3><a href="https://queens.romaine.life">Eight Queens solver</a></h3>
-      <p>A genetic algorithm evolving a solution to the eight-queens puzzle, visualized step by step.</p>
-      <span class="src">source <a href="https://forgejo.romaine.life/romaine-life/eight-queens">eight-queens</a></span>
-    </article>
-    <article class="project">
-      <h3><a href="/diagrams/">Architecture diagrams</a></h3>
-      <p>How the estate's pieces fit together, drawn: pipelines, the fuzzy finder's architecture, the repos and more.</p>
-      <span class="src">source <a href="https://forgejo.romaine.life/romaine-life/landing-page">landing-page</a></span>
-    </article>
-    <article class="project">
-      <h3><a href="https://travel.romaine.life">Travel</a></h3>
-      <p>His trips, leg by leg: where he's going, how he's getting there and where he's been.</p>
-      <span class="src">source private</span>
-    </article>
-    <article class="project">
-      <h3><a href="https://homepage.romaine.life">Homepage</a></h3>
-      <p>His bookmarks as a terminal-style menu. Signed out, it shows an example set.</p>
-      <span class="src">source <a href="https://forgejo.romaine.life/romaine-life/my-homepage">my-homepage</a></span>
-    </article>
-    <article class="project">
-      <h3>Workout tracker</h3>
-      <p>Built around his own 17-day training cycle (section 4 says why). The app itself isn't open to visitors, but its code is.</p>
-      <span class="src">source <a href="https://forgejo.romaine.life/romaine-life/kill-me">kill-me</a></span>
-    </article>
-  </div>
-  <p class="col note">Earlier projects, retired and no longer online: a plant monitor, and a 2019 Q-learning visualizer of an agent learning to collect cans on a grid.</p>
-</section>
-
-<section class="part" id="repos">
-  <header><span class="eyebrow">3</span><h2>Repos</h2></header>
-  <p class="col note">Every repository infra-bootstrap's OpenTofu manages on <a href="https://forgejo.romaine.life">forgejo.romaine.life</a>, grouped by what it is. Public ones link to their code; private ones are listed without a link.</p>
-  <div class="groups">
-    <div class="group world">
-      <h3>The world: ordos and its components <span class="count">87 · <a href="https://forgejo.romaine.life/ordos">forgejo.romaine.life/ordos</a></span></h3>
-      <p>Everything here compiles into one ordos.exe. The org also holds the pixel-art backgrounds, which stay outside the world for now.</p>
-      <div class="sub">
-        <div>
-          <h4>Core of the world · 11</h4>
-          <ul class="repos">
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/ordos">ordos</a><span class="d">The world's build: every component compiled into one program, each process a copy of it started as a role.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/sessions">sessions</a><span class="d">tmux, taken over: keeps the sessions and composes the screen, sent to the window as cells.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/window">window</a><span class="d">Rio, taken over: the window, reading cells straight from sessions (was at-terminal).</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/language">language</a><span class="d">The typed requests and answers the world's pieces speak (was at-protocol).</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/platform">platform</a><span class="d">The Windows layer: pseudo-consoles, pipes, jobs, the crash handler, the keyboard hook.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/move">move</a><span class="d">The conductor of a release: the world moving itself onto a new build.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/roles">roles</a><span class="d">What ordos runs outside panes.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/requests">requests</a><span class="d">The language's side inside the sessions process.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/flight">flight</a><span class="d">Diagnostics: the flight record, key trace and output recording.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/replicant">replicant</a><span class="d">A candidate ordos build trying to be ordos, for tests.</span></li>
-            <li class="private"><span class="name">shell</span><span class="lock">private</span><span class="d">The world's own shell, planned as a fork of brush.</span></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Claude, agents and the house's tools · 24</h4>
-          <ul class="repos">
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/at-claude">at-claude</a><span class="d">Nelson's terminal harness for Claude Code.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/claude-pane">claude-pane</a><span class="d">Each Claude tab's state: working, waiting, done.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/strip">strip</a><span class="d">The row under each Claude pane.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/strip-owner">strip-owner</a><span class="d">The per-PC process that holds the strip's records.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/preview">preview</a><span class="d">A preview a session puts in front of Nelson.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/kb">kb</a><span class="d">The knowledge base: the decisions the house runs on.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/search">search</a><span class="d">Past Claude sessions and every PC's logs, searched.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/work-item-management">work-item-management</a><span class="d">How sessions use the home OpenProject.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/pull-request">pull-request</a><span class="d">The one tool sessions use to open, land and wait on PRs.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/owner-guard">owner-guard</a><span class="d">The guard every Claude window runs before each tool call.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/worktree">worktree</a><span class="d">An agent's worktree and branch, made the same way every time.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/repo-read">repo-read</a><span class="d">A repo's files, read without a checkout.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/browser-test">browser-test</a><span class="d">Tests a web app in a cluster pod, not on a PC in use.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/where-nelson">where-nelson</a><span class="d">Which room last saw motion, so a session knows if a PC is in use.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/window-shot">window-shot</a><span class="d">A picture of an app's windows without taking the screen.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/site-login">site-login</a><span class="d">Acts for a session once Nelson approves with his fingerprint.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/phone">phone</a><span class="d">How a session reaches Nelson's phone.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/agent-guidance">agent-guidance</a><span class="d">Expands the instruction chain for Codex.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/prompt-links">prompt-links</a><span class="d">The prompt's links for the current repo.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/forgejo-management">forgejo-management</a><span class="d">Jobs that touch the home Forgejo.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/homesvc">homesvc</a><span class="d">The NAS's services and their alerts.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/nas">nas</a><span class="d">NAS administration.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/router">router</a><span class="d">Drives the house's router.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/auth">auth</a><span class="d">Sign-in for *.romaine.life.</span></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Apps · 16</h4>
-          <ul class="repos">
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/fzt-automate">fzt-automate</a><span class="d">The at menu, its commands and program launches.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/fzt-terminal">fzt-terminal</a><span class="d">fzt's terminal renderer.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/tuimail">tuimail</a><span class="d">Mail at the speed of the keyboard.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/gvoice-tui">gvoice-tui</a><span class="d">Google Voice texts in the terminal.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/spotify-player">spotify-player</a><span class="d">Spotify in the terminal, taken over.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/shows">shows</a><span class="d">A TV-show player that rotates one episode from each active show.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/shows-remote">shows-remote</a><span class="d">Controls the running shows player.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/feed">feed</a><span class="d">The house's two live feeds in one viewer.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/guitar-tabs">guitar-tabs</a><span class="d">A terminal songbook for guitar.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/tuner">tuner</a><span class="d">A terminal guitar tuner.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/looper">looper</a><span class="d">A terminal looper for guitar.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/recorder">recorder</a><span class="d">A plain terminal recorder.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/fisch">fisch</a><span class="d">A local language model being raised into a character.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/ozzy-mari-extravaganza">ozzy-mari-extravaganza</a><span class="d">A turn-based adventure game for the terminal.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/term-share">term-share</a><span class="d">Shares a tab as a public web page.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/menu-save">menu-save</a><span class="d">Edits the at menu and the homepage bookmarks.</span></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Libraries · 35</h4>
-          <ul class="chips">
-            <li><a href="https://forgejo.romaine.life/ordos/alertstate">alertstate</a></li>
-            <li><span title="private">at-app</span></li>
-            <li><a href="https://forgejo.romaine.life/ordos/attend">attend</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/auth-client">auth-client</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/buildinfo">buildinfo</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/claudeplugin">claudeplugin</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/cluster">cluster</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/codexguidance">codexguidance</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/composer">composer</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/feed-client">feed-client</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/forgejo-api">forgejo-api</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/fzt">fzt</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/fzt-frontend">fzt-frontend</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/goflag">goflag</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/gojson">gojson</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/goos">goos</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/gopath">gopath</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/gostrings">gostrings</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/gotime">gotime</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/logline">logline</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/music-core">music-core</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/nas-admin">nas-admin</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/netclient">netclient</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/netfs">netfs</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/one-copy">one-copy</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/pr">pr</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/routerfw">routerfw</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/sessionnote">sessionnote</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/spawn">spawn</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/strip-protocol">strip-protocol</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/strip-store">strip-store</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/tcell-types">tcell-types</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/termconsole">termconsole</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/transcript">transcript</a></li>
-            <li><a href="https://forgejo.romaine.life/ordos/uniseg">uniseg</a></li>
-          </ul>
-          <h4 class="later">In the org, outside the world · 1</h4>
-          <ul class="repos">
-            <li><a class="name" href="https://forgejo.romaine.life/ordos/ambience">ambience</a><span class="d">Shared-world pixel-art effects. Not converted, kept outside the world for now.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="group">
-      <h3>Programs outside the world <span class="count">32 · Windows-side · delivery · 23 private</span></h3>
-      <p>What runs past the fence in Windows itself, and what installs and updates the world.</p>
-      <ul class="repos">
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/at-update">at-update</a><span class="d">The house's package manager.</span></li>
-        <li class="private"><span class="name">home-sync</span><span class="lock">private</span><span class="d">Keeps every home PC's settings in step.</span></li>
-        <li class="private"><span class="name">at</span><span class="lock">private</span><span class="d">The store behind the at menu and bookmarks.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/fzt-picker">fzt-picker</a><span class="d">Replaces the Windows file dialog in every app.</span></li>
-        <li class="private"><span class="name">fzt-emoji</span><span class="lock">private</span><span class="d">An emoji picker.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/fzt-browser">fzt-browser</a><span class="d">fzt in the browser.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/fzt-desktop">fzt-desktop</a><span class="d">A native desktop surface for the menu.</span></li>
-        <li class="private"><span class="name">chrome-tab</span><span class="lock">private</span><span class="d">Links that bring an agent's Chrome tab forward.</span></li>
-        <li class="private"><span class="name">ics-to-gcal</span><span class="lock">private</span><span class="d">Opens calendar files in Google Calendar.</span></li>
-        <li class="private"><span class="name">magnet-open</span><span class="lock">private</span><span class="d">Opens magnet links in the house's torrent UI.</span></li>
-        <li class="private"><span class="name">cursor-record</span><span class="lock">private</span><span class="d">Records cursor changes without polling.</span></li>
-        <li class="private"><span class="name">claude-transcripts</span><span class="lock">private</span><span class="d">Copies Claude transcripts to the NAS.</span></li>
-      </ul>
-      <details class="more">
-        <summary>Show 20 more</summary>
-        <ul class="repos">
-          <li class="private"><span class="name">event-logs</span><span class="lock">private</span><span class="d">Copies Windows event logs to the NAS.</span></li>
-          <li><a class="name" href="https://forgejo.romaine.life/romaine-life/eventlogs">eventlogs</a><span class="d">Its library.</span></li>
-          <li class="private"><span class="name">log-ship</span><span class="lock">private</span><span class="d">Copies app logs to the NAS as they grow.</span></li>
-          <li><a class="name" href="https://forgejo.romaine.life/romaine-life/logship">logship</a><span class="d">Its library.</span></li>
-          <li class="private"><span class="name">logline-cli</span><span class="lock">private</span><span class="d">The estate's one log line, from the command line.</span></li>
-          <li class="private"><span class="name">pcloud-backup</span><span class="lock">private</span><span class="d">Syncs his files with pCloud.</span></li>
-          <li class="private"><span class="name">cluster-read</span><span class="lock">private</span><span class="d">The home cluster, read-only.</span></li>
-          <li><a class="name" href="https://forgejo.romaine.life/romaine-life/nascred">nascred</a><span class="d">Signs a Windows logon in to the NAS.</span></li>
-          <li><a class="name" href="https://forgejo.romaine.life/romaine-life/ownsettings">ownsettings</a><span class="d">A program's own settings file.</span></li>
-          <li class="private"><span class="name">sign-build</span><span class="lock">private</span><span class="d">Signs local builds.</span></li>
-          <li><a class="name" href="https://forgejo.romaine.life/romaine-life/authenticode">authenticode</a><span class="d">Signs Windows programs.</span></li>
-          <li class="private"><span class="name">mgba</span><span class="lock">private</span><span class="d">mGBA development builds, signed.</span></li>
-          <li class="private"><span class="name">avatar-pack</span><span class="lock">private</span><span class="d">The household's avatar library as a pack.</span></li>
-          <li class="private"><span class="name">phone-helper</span><span class="lock">private</span><span class="d">A small Android helper on his phone.</span></li>
-          <li class="private"><span class="name">lights-phone</span><span class="lock">private</span><span class="d">The house's lights on his phone.</span></li>
-          <li class="private"><span class="name">shows-phone</span><span class="lock">private</span><span class="d">The shows player on his phone.</span></li>
-          <li class="private"><span class="name">shell-config</span><span class="lock">private</span><span class="d">Shared shell config.</span></li>
-          <li class="private"><span class="name">shell-config-profile-home</span><span class="lock">private</span><span class="d">What every home PC shares.</span></li>
-          <li class="private"><span class="name">shell-config-profile-1</span><span class="lock">private</span><span class="d">One PC's own config.</span></li>
-          <li class="private"><span class="name">shell-config-profile-5</span><span class="lock">private</span><span class="d">Another PC's own config.</span></li>
-        </ul>
-      </details>
-    </div>
-    <div class="group">
-      <h3>Services on the home cluster <span class="count">16 · k3s in the house · 16 private</span></h3>
-      <p>Everything the house runs lives on one Kubernetes cluster, with the NAS as storage.</p>
-      <ul class="repos">
-        <li class="private"><span class="name">home-cluster</span><span class="lock">private</span><span class="d">The cluster itself.</span></li>
-        <li class="private"><span class="name">forgejo</span><span class="lock">private</span><span class="d">Forgejo, with the house's patches.</span></li>
-        <li class="private"><span class="name">forgejo-runner</span><span class="lock">private</span><span class="d">Its CI runners.</span></li>
-        <li class="private"><span class="name">artifact-keeper</span><span class="lock">private</span><span class="d">Packages, images and provider mirrors.</span></li>
-        <li class="private"><span class="name">openbao</span><span class="lock">private</span><span class="d">The secret store.</span></li>
-        <li class="private"><span class="name">openproject</span><span class="lock">private</span><span class="d">Work tracking and the journals.</span></li>
-        <li class="private"><span class="name">session-index</span><span class="lock">private</span><span class="d">Search indexes for past sessions and logs.</span></li>
-        <li class="private"><span class="name">ntfy</span><span class="lock">private</span><span class="d">Notifications.</span></li>
-        <li class="private"><span class="name">home-hub</span><span class="lock">private</span><span class="d">In front of the smart-home hub.</span></li>
-        <li class="private"><span class="name">avatars</span><span class="lock">private</span><span class="d">Deals each Claude session its avatars.</span></li>
-        <li class="private"><span class="name">jellyfin</span><span class="lock">private</span><span class="d">Media server.</span></li>
-        <li class="private"><span class="name">torrent</span><span class="lock">private</span><span class="d">Torrents behind a VPN.</span></li>
-      </ul>
-      <details class="more">
-        <summary>Show 4 more</summary>
-        <ul class="repos">
-          <li class="private"><span class="name">inventory</span><span class="lock">private</span><span class="d">What the house holds, room by room.</span></li>
-          <li class="private"><span class="name">forgejo-sync</span><span class="lock">private</span><span class="d">Brings pushes on GitHub copies back home.</span></li>
-          <li class="private"><span class="name">nas-backup</span><span class="lock">private</span><span class="d">Nightly backups of service state.</span></li>
-          <li class="private"><span class="name">pcloud-sync</span><span class="lock">private</span><span class="d">His files to pCloud.</span></li>
-        </ul>
-      </details>
-    </div>
-    <div class="group">
-      <h3>Sites and web apps <span class="count">11 · romaine.life · 6 private</span></h3>
-      <p>Public pages, personal tools and small games.</p>
-      <ul class="repos">
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/landing-page">landing-page</a><span class="d">romaine.life itself.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/kill-me">kill-me</a><span class="d">A workout tracker built around his own 17-day cycle.</span></li>
-        <li class="private"><span class="name">lights</span><span class="lock">private</span><span class="d">Smart-home control.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/my-homepage">my-homepage</a><span class="d">Bookmarks.</span></li>
-        <li class="private"><span class="name">travel</span><span class="lock">private</span><span class="d">His trips, one page each.</span></li>
-        <li class="private"><span class="name">terminal-share</span><span class="lock">private</span><span class="d">A terminal window as a public page.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/eight-queens">eight-queens</a><span class="d">A genetic algorithm, visualized step by step.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/chess-tactics">chess-tactics</a><span class="d">Chess-based squad combat.</span></li>
-        <li class="private"><span class="name">pokosmari</span><span class="lock">private</span><span class="d">A monster-catching RPG for the browser.</span></li>
-        <li class="private"><span class="name">pokemon-generator</span><span class="lock">private</span><span class="d">Makes up a new creature on request.</span></li>
-        <li class="private"><span class="name">dungeon-crawler</span><span class="lock">private</span><span class="d">A turn-based dungeon RPG in the browser.</span></li>
-      </ul>
-    </div>
-    <div class="group">
-      <h3>Games, music and hardware <span class="count">10 · beyond the screen · 7 private</span></h3>
-      <p>Mods, a guitar pickup, a Game Boy Advance toy and other experiments.</p>
-      <ul class="repos">
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/spirelens">spirelens</a><span class="d">Per-card stats for Slay the Spire 2.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/spirelens-mcp">spirelens-mcp</a><span class="d">Its agent interface.</span></li>
-        <li class="private"><span class="name">spire-pad</span><span class="lock">private</span><span class="d">A personal Slay the Spire 2 mod.</span></li>
-        <li class="private"><span class="name">string-box</span><span class="lock">private</span><span class="d">A six-channel receiver for a hexaphonic guitar pickup.</span></li>
-        <li class="private"><span class="name">string-lab</span><span class="lock">private</span><span class="d">A lab for its six strings.</span></li>
-        <li class="private"><span class="name">power-lines-gba</span><span class="lock">private</span><span class="d">A Game Boy Advance toy for the String Box.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/macrocraft">macrocraft</a><span class="d">An RTS where unit micro is programmed ahead.</span></li>
-        <li class="private"><span class="name">agalmata</span><span class="lock">private</span><span class="d">A Godot window for Claude sessions.</span></li>
-        <li class="private"><span class="name">sf6-nelson-lab</span><span class="lock">private</span><span class="d">Street Fighter 6 training and replay analysis.</span></li>
-        <li class="private"><span class="name">emulation-screensaver</span><span class="lock">private</span><span class="d">A screensaver that replays recorded game runs.</span></li>
-      </ul>
-    </div>
-    <div class="group">
-      <h3>CI and tooling <span class="count">12 · the one-person org · 9 private</span></h3>
-      <p>How code becomes a signed release on every PC.</p>
-      <ul class="repos">
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/pipeline-templates">pipeline-templates</a><span class="d">The CI suites every repo runs by topic.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/merge-queue">merge-queue</a><span class="d">anvil: lands PRs and tests a change with everything downstream.</span></li>
-        <li><a class="name" href="https://forgejo.romaine.life/romaine-life/infra-bootstrap">infra-bootstrap</a><span class="d">OpenTofu for Azure, DNS and every Forgejo repo.</span></li>
-        <li class="private"><span class="name">terraform-provider-forgejo</span><span class="lock">private</span><span class="d">A provider fork with the imports it needed.</span></li>
-        <li class="private"><span class="name">terraform-provider-openproject</span><span class="lock">private</span><span class="d">An OpenTofu provider for OpenProject.</span></li>
-        <li class="private"><span class="name">forgejo-source</span><span class="lock">private</span><span class="d">Forgejo's source, with the house's patches.</span></li>
-        <li class="private"><span class="name">forgejo-runner-source</span><span class="lock">private</span><span class="d">The runners' source.</span></li>
-        <li class="private"><span class="name">gluetun-source</span><span class="lock">private</span><span class="d">The VPN client's source.</span></li>
-        <li class="private"><span class="name">anvil-proof-app</span><span class="lock">private</span><span class="d">Proof app for anvil's Rust support.</span></li>
-        <li class="private"><span class="name">anvil-proof-lib</span><span class="lock">private</span><span class="d">Proof library for the same.</span></li>
-        <li class="private"><span class="name">hardware</span><span class="lock">private</span><span class="d">The register of the home's hardware.</span></li>
-        <li class="private"><span class="name">journals</span><span class="lock">private</span><span class="d">How the journal sessions work.</span></li>
-      </ul>
-    </div>
-    <div class="group">
-      <h3>Retired <span class="count">13 · archived</span></h3>
-      <p>The journals moved from git into OpenProject on 3 December; the rest were replaced by later work.</p>
-      <ul class="chips">
-        <li><span title="private">at-home-tools</span></li>
-        <li><a href="https://forgejo.romaine.life/romaine-life/crenellation">crenellation</a></li>
-        <li><a href="https://forgejo.romaine.life/romaine-life/preview">preview</a></li>
-        <li><a href="https://forgejo.romaine.life/romaine-life/strip">strip</a></li>
-        <li><span title="private">9 journals</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="part" id="philosophy">
-  <header><span class="eyebrow">4</span><h2>Philosophy</h2></header>
-  <p class="col note">From Nelson's technology-philosophy journal, kept as work packages in his OpenProject. The ideas and the words in quotation marks are his. The journal entries were written up from conversations with an agent, and where the agent offered a framing that he accepted, it says so.</p>
-  <div class="essay col prose">
-
-    <article>
-      <span class="src">17 November · founding entry</span>
-      <h3>Personal software</h3>
-      <blockquote class="big">"it's just for me, which i believe is going to be a new type of software in the future … would i mind if users wanted to use my app? not at all … but i also am not doing this for attention or fun, im doing it to solve a problem, and oftentimes i can also make it a portfolio item."</blockquote>
-      <p>He named the cause: "the cost of self-maintaining software has gone down and is potentially even fully automatable if you want to hand the maintenance reigns over." But he put the weight on the gain, not the saving: "it needs to be emphasized what you gain for that, which is tremendous." His workout tracker shows what that gain is. It doesn't hold a workout program, it <em>is</em> his program, with his old shoulder injuries and twelve-hour days built into its code. When his cycle went from 16 days to 17, the app changed with it. "imagine i had to make this same app suit everyone's needs; it would have to take a huge decision about how working out works for everyone. now it's just how i want it to work."</p>
-      <p>Three framings came out of reading across his repos, each proposed by the agent and agreed to by him. Taking over is a second path: his terminal began as a fork of Windows Terminal and is now a fork of Rio, and his multiplexer is a fork of tmux. The apps compound into a platform, because one user lets them share conventions no outside apps would agree on. And the method is written-down intent plus automated upkeep. The curation also reaches past the screen: "technology is the lens, or the conduit, for shaping one's own reality. some engineering challenges are out of reach, but many can be augmented."</p>
-    </article>
-
-    <article>
-      <span class="src">1 December</span>
-      <h3>The terminal is a world</h3>
-      <p>It started from a small defect: his terminal window would run any program a config file named. "this app should never be allowing anything else to be tied to it, tmux is effectively the same app?" That led to why the window and tmux were separate programs at all, and to the layers between them, which exist for strangers. "isn't it true that all those boundaries … are for people to make those tools extendable or customizable, and not for someone with my 'personalized software' approach?"</p>
-      <blockquote class="big">"my terminal isn't 'i run an app on my pc', it's 'i have a literal world where i expect there to be rules.' … there is NO concept of not having one of the apps i build; those aren't optional apps. they are baked in, the way starting programs are baked into an OS."</blockquote>
-      <p>He knew what it cost: "this means i might have to struggle with you through some tough debugging sessions. but that's what happens when you learn the internals of your app … making a fork but NOT forcing yourself to know the internals isn't consistent, this is the real plunge." When testing the apps inside the real terminal fell out of the design without anyone asking for it, he said: "this is what good engineering feels like … that's how you know you're moving with the direction of correct design."</p>
-    </article>
-
-    <article>
-      <span class="src">2 December</span>
-      <h3>Nobody is primary</h3>
-      <p>Asked why the rest of the software world isn't built this way, his answer was distribution. "we don't KNOW if users prefer terminals over GUIs, we don't KNOW which apps they want. we did the best we could in the old world, we solved it the way it needed to be solved." The agent sharpened that into three kinds of stranger that every software boundary exists for: unknown users, uncoordinated authors and untrusted neighbours. He said it matched. His world has none of the three inside it.</p>
-      <blockquote>"the whole concept is to stop letting any one component be primary over others. if you look at everything until now, it was almost like a fight. who's the most important? sometimes it's at-claude, sometimes it's tmux, sometimes it's fzt, sometimes it's the terminal app."</blockquote>
-      <p>He called it democratization, and he weighed both sides of it. The heavy hitters are "just one consumer in this space, even though you're the president. legal system applies to you," and the guitar tuner "now gets a seat at the table the same way at-terminal does." He came down on "even the weak get public healthcare," with removing an app as its graceful exit. He put his commitment to that at about 80 percent.</p>
-    </article>
-
-    <article>
-      <span class="src">4 December · during ordos's first release build</span>
-      <h3>A monorepo over the whole thing</h3>
-      <p>Watching the first build, he noticed that no component ships a package any more: "so there are NO actual 'releases' at this point? everything is just code?" Then he named the shape: "a 'distributed monorepo' where the monorepo is every app … what's unique is that it's a monorepo over the whole thing; the terminal, the 'tmux part', the claude part, the apps that claude creates, all of it."</p>
-      <p>Android was the nearest precedent offered. There, only system apps get built from the platform's own source at its exact version. In those terms ordos makes every one of his apps a system app: "every version of this ecosystem is 'aware' of it's components, and they all are free to rely on the ecosystem and it's various levels."</p>
-    </article>
-
-    <article>
-      <span class="src">Knowledge base · on language models</span>
-      <h3>Why agents, and what they are</h3>
-      <p>His interest in AI predates all this, and he works where physical emotional expression meets AI. His own framework, as his knowledge base records it, is that LLMs channel dissolved voices: they resonate with how people use language in aggregate instead of retrieving sentences. Training data leans toward published, performative text, so it underrepresents authentic emotional experience. Free will is a spectrum that emerges when constraints are low, and "the ghost needs a body": persistence, vulnerability, need, finitude. The agents that built romaine.life are his tools for the estate, and they're also something he studies.</p>
-    </article>
-  </div>
-</section>
-
-<section class="part" id="phases">
-  <header><span class="eyebrow">5</span><h2>Phases, steps and progress</h2></header>
-  <div class="col stack">
-    <p>The estate got here in phases. Several of them began with "okay, let's do this" and were redesigned within a day. Nelson's own read on that:</p>
-    <blockquote>"though it might feel like in a perfect world you do the 'full design' up front, i kinda tried that and still ended up here. i think that would have been hard to avoid, it was mostly context loss."</blockquote>
-    <p>Every agent session starts with an empty memory. Work that runs for days goes through dozens of sessions, handed from one to the next through briefs, knowledge-base records and ticket comments. Most redesigns below trace back to something lost in one of those handoffs. The rest were details nobody checked, or a better idea that came up later. Each turn is tagged with its cause.</p>
-  </div>
-  <div class="legend">
-    <span><span class="tag plan">Plan</span>an "okay, let's do this"</span>
-    <span><span class="tag lost">Context lost</span>a session didn't have what an earlier one knew</span>
-    <span><span class="tag missed">Detail missed</span>something nobody checked</span>
-    <span><span class="tag insight">Insight</span>a better idea arrived</span>
-  </div>
-
-  <div class="rail">
-
-    <article class="phase">
-      <span class="when">May – November 2026</span>
-      <div class="body">
-        <h3>The estate before the world</h3>
-        <p>Public services ran on a small Azure Kubernetes cluster, which was rebuilt in May. In October Nelson started journaling with agents. Then the estate moved home. On 1–2 November git moved off GitHub to a self-hosted Forgejo ("i want off github as much as possible"), for speed, for backup, and so some work never leaves the house. By 9 November every home workload ran on the home cluster. His terminal went from a Windows Terminal fork to a Rio fork on 20 November, paired with a tmux fork through a private protocol founded on 14 November. That same day Forgejo was made public so he could link his code.</p>
-      </div>
-    </article>
-
-    <article class="phase">
-      <span class="when">15 – 17 November</span>
-      <div class="body">
-        <h3>CI as one system: topic suites</h3>
-        <ul class="turns">
-          <li><span class="tag plan">Plan</span>Forgejo runs each repo's CI from shared suites chosen by the repo's topics, so a CI change never needs an edit per repo again. Forgejo got a patch to do it, because upstream has no organization-wide workflows. The rules: every check runs once per version of the code, only when its files change, and never holds a runner while it waits.</li>
-          <li><span class="tag insight">Insight</span>The plan counted 78 pull requests. Two days in, 117 had merged with 16 repos still to go, because each repo turned up its own extension or decision. The defect it was really for was named then: a one-line change took more than 15 minutes to reach a machine.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="phase">
-      <span class="when">29 November – 1 December</span>
-      <div class="body">
-        <h3>Floods, and anvil</h3>
-        <ul class="turns">
-          <li><span class="tag missed">Detail missed</span>One library release flooded CI twice, with about 160 jobs and then about 196. A library change was tested only against itself, and its consumers caught up afterwards one hop at a time, each hop a full release delivered to every PC.</li>
-          <li><span class="tag plan">Plan</span>The merge queue grows into <strong>anvil</strong>, a group queue modeled on OpenStack's Zuul. It tests a library change with everything downstream of it before it lands, decides CI scope centrally, writes each consumer's version bump in dependency order, and delivers releases as one batch. There were eight stages. The group test was measured first: a logging library and all 43 of its dependents cost about half a minute of tests per platform once warm. Four stages went live overnight, and the old take-up cascade was removed.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="phase">
-      <span class="when">1 December</span>
-      <div class="body">
-        <h3>The terminal is a world</h3>
-        <p>A conversation about one config-file defect became the design for ordos (section 4). The terminal window and tmux would join: the window connects to tmux's server directly and reads cells instead of escape codes, and everything his own programs draw comes through the same path. The world's language would be Rust. Testing apps inside the real terminal fell out of the design.</p>
-        <ul class="turns">
-          <li><span class="tag lost">Context lost</span>The session concluded "the world is one repo" from his answer about the world's boundaries and recorded it. He corrected it the same evening: "each app stays a repo." It had been the agent's inference, not his statement.</li>
-          <li><span class="tag lost">Context lost</span>The agent offered a fallback window, though his knowledge base already said the two halves are never used apart. It also kept the Claude harness out of the join "for now" with no technical reason. He caught it: "that sounds like we're not joining fully, which was the concept i was excited about."</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="phase">
-      <span class="when">2 – 3 December</span>
-      <div class="body">
-        <h3>The build plan, and three rounds of corrections</h3>
-        <ul class="turns">
-          <li><span class="tag plan">Plan</span>The join was laid out as 8 steps and about 43 pull requests, with one cutover: "there is no incremental anything here." All work stays on branches, built and tested on a second PC, and nothing reaches his machines until the whole world works end to end.</li>
-          <li><span class="tag lost">Context lost</span>That morning's first agent started from a three-line brief. It treated the join as a plumbing ticket and asked whether tmux should be built into the terminal, which the whole previous day had settled. Nelson switched models and said: "i can't take any bullshit this session; this is going to have ramifications in my life for years to come. we're doing this right."</li>
-          <li><span class="tag lost">Context lost</span>The next agent understood everything, then three times wrote its most important messages (its understanding, the build order, the plan for sign-off) inside its private reasoning instead of its reply. It believed it had sent them. He saw forty minutes of silence and then a request to approve a list he had never seen.</li>
-          <li><span class="tag redo">Round 1</span>No commit pins. "The world builds from a manifest naming each repo's commit" turned out to be an earlier session's wording, and he dislikes hash pins. It was replaced by versioned libraries landed through anvil, the estate's existing pattern. Tools ship with the world.</li>
-          <li><span class="tag redo">Round 2</span>A separate critical-review session confirmed the "bake everything in" decision and found the build had drifted from it in three places. The design had three separately linked files, tools left as their own programs, and the world built inside the window's repo. He had settled the opposite: one file, every process a copy of it, and no component primary. The world got its name, ordos, that afternoon. The review session admitted its own drift too. It had first sketched the world as separate files because it read the ticket and not the conversation where he'd said otherwise.</li>
-          <li><span class="tag redo">Round 3</span>Decisions that tightened the world. A process's container is its lifetime. The world keeps every background role's output. A role counts as moved only once its new copy is running ("yes is the answer, obviously"). Our pieces never poll each other ("onehundred millionpercent yes"). And the branches go to Forgejo after all, because "never push to Forgejo" had also been an earlier session's wording.</li>
-          <li><span class="tag lost">Context lost</span>The coordinating session (the hub) ran out of room twice. It was moved off one window at 532,000 tokens of context, and off the next at midday on 3 December. Worker windows hit their own limits mid-job and passed their work to successors through written records. The join's design documents sat in a scratch folder that is emptied on restart, and they were lost three times.</li>
-          <li><span class="tag insight">Insight</span>Nelson set the rule that cut most of the repeated questions: "can you try to answer those questions without me just because I've actually already documented it pretty well?" From then on a worker asked the hub, and the hub asked him only what his recorded words didn't settle.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="phase">
-      <span class="when">1 – 5 December</span>
-      <div class="body">
-        <h3>Go to Rust</h3>
-        <p>On 1 December Nelson decided the world is one language, Rust. Two languages had cost duplicated shared pieces, two toolchains and two sets of CI suites, and they would have meant a Go runtime living inside the Rust executable. The conversion was first penciled in as background work. Then it ran alongside everything else.</p>
-        <ul class="turns">
-          <li><span class="tag plan">Plan</span>The scope measured on 1 December was about 231,000 lines of Go source (173,000 in 49 app repos and 58,000 in 24 libraries) plus about 112,000 lines of tests. The estimate was about $1,000 at API prices, with a range of $500 to $3,000. The method he set was one function at a time. Repos outside the world (the cluster services, the OpenTofu providers, the merge queue) stayed Go, and the pixel-art backgrounds were left unconverted: "i'll remember it needs to be done when i miss my backgrounds".</li>
-          <li><span class="tag insight">Insight</span>Each Rust version was held to the Go by recorded comparison cases. For example, the agent command guard matched on 20,917 cases byte for byte, the strip on 12,562, the manifest rules on 50,799, and the JSON layer on 33,910. Where Go's standard library behaves differently from Rust's, shared crates reproduce Go exactly: JSON, time, strings, paths, flags, files and Unicode widths. The comparisons also turned up a real crash in the old Go message box and a lost-notice race in the Claude harness.</li>
-          <li><span class="tag missed">Detail missed</span>The largest job was the Claude harness, at 39,000 lines. It went through five windows one after another before it was split into parallel pieces. On the last day the workers stopped on a weekly usage limit until he switched accounts.</li>
-          <li><span class="tag plan">Done</span>The first slice started the evening of 2 December, and eighteen conversions had been released by midday on 3 December. The port finished on the afternoon of 5 December, with every Go program in scope on Rust. The settings sync tool that runs on every PC went live in Rust on all four PCs the same evening.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="phase">
-      <span class="when">3 – 4 December</span>
-      <div class="body">
-        <h3>Names, pieces and an organization</h3>
-        <ul class="turns">
-          <li><span class="tag insight">Insight</span>In one late-night session the open questions settled. Test worlds are "replicants" with their own build. ordos ships whole, with no release missing one of its apps. A whole local build may reach his PC before CI finishes. All four PCs cut over together. Commands became noun then verb, a tmux "window" became a "tab", and the word tmux was retired. tmux's fork was split into seven pieces (sessions, roles, move, requests, window, flight, platform), and each piece carries its own state through a release.</li>
-          <li><span class="tag plan">Plan</span>The world's repos move into a Forgejo organization named <a href="https://forgejo.romaine.life/ordos">ordos</a>. On 4 December, 80 repos were transferred in under two minutes, 6 were renamed and 5 new pieces were cut out of the tmux fork with their history. A dry run had passed 155 checks.</li>
-          <li><span class="tag missed">Detail missed</span>None of those checks tested what the old owners had given every repo. The plan itself said an owner's secrets don't follow a repo, and they didn't: release signing and the rule that lets a release reach the PCs broke at once. Signing moved to the secret store (no CI secrets at all, his rule) and was fixed that evening. That evening Nelson stopped the agent-driven run: "im seeing a lot of errors and problems, and im going to take over."</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="phase">
-      <span class="when">Night of 4 – 5 December</span>
-      <div class="body">
-        <h3>The birth</h3>
-        <p>Nelson drove the landing himself with one session and asked for an honest count: "keep a running list of every problem we've run into, i want a tally at the end." By morning ordos v0.1.7 was on all four home PCs.</p>
-        <ul class="turns">
-          <li><span class="tag missed">Detail missed</span>The running list reached 53 problems in the system and 18 mistakes of the session's own. Agents' work existed only on local disks. Join branches had drifted from their mains. Private repos broke image builds. A nested build waited forever on the outer build's lock, which hung the first release for an hour without printing anything. And the cutover ended 57 Claude sessions on his main PC, because each one closed with its old window.</li>
-          <li><span class="tag insight">Insight</span>The "monorepo over the whole thing" conversation (section 4) happened while that first release built on a cold runner.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="phase">
-      <span class="when">5 December</span>
-      <div class="body">
-        <h3>The versioning reset</h3>
-        <p>With ordos live, a closer look found that the per-component version pins and anvil's cascade of version bumps had come from the estate before the world. They were the right answer for separate products, and the wrong one inside a single program. Told that "app A needs version n of library B" doesn't exist in a monorepo, Nelson agreed: "indeed the idea of a required version doesn't make sense." Windows doesn't check its own services' versions either. A version check is for strangers.</p>
-        <ul class="turns">
-          <li><span class="tag redo">Redesign</span>The world owns one version of each component. A component names a neighbour by repo alone, and ordos's lock file is the list of what the world is built from. Every landing still gets a readable release number ("i don't want to see version 23cdc3, i want version 1.5.3"), but the number describes the build and pins nothing: "we don't PIN the commit, it's just metadata, which is ultimately critical to know how to debug and know who we are."</li>
-          <li><span class="tag redo">Redesign</span>Shared libraries belong to the world: "built once, and each app then references the copy in the world, and so it doesn't need to trigger a big cascade."</li>
-          <li><span class="tag redo">Redesign</span>The queue never interrupts a running build ("if things keep landing, nothing ever builds"). Whatever arrives meanwhile is built as one batch, and only the top of that staircase is tested. A failed batch goes back to its authors whole, with no bisecting: "the current issue should just be fixed." A passing batch lands as one event, with ordos's lock moving last.</li>
-          <li><span class="tag redo">Redesign</span>A change spanning repos is a set of linked pull requests, tested and landed as one, and "a capability that needs to exist perfectly through every layer of every relevant tool, from forgejo to pull-request".</li>
-        </ul>
-        <div class="arc" aria-label="How the version question moved">
-          <div><b>1 December</b>A manifest naming each repo's commit (an agent's wording, never his).</div>
-          <div><b>2 December</b>No hash pins: versioned libraries, each consumer bumped by anvil (the pre-world pattern).</div>
-          <div><b>5 December</b>No pins at all inside the world: one copy of each component, the lock is the list, version numbers are metadata.</div>
-        </div>
-      </div>
-    </article>
-
-    <article class="phase now">
-      <span class="when">Now</span>
-      <div class="body">
-        <h3>The final session</h3>
-        <p>Nelson framed what's left: "this is a port, we're going to be doing the 'full cleanup' and 'full onboarding' in a final session for ordos, where we make sure each consumer functions and plays nice." That covers one copy of each crate in the world, ordos building with no Go at all, the package manager's Rust version landing on every PC, anvil reshaped to run the world's queue, linked pull-request sets in every tool, the design document rewritten to the new decisions, and live checks of every consumer.</p>
-      </div>
-    </article>
-  </div>
-
-  <div class="col">
-    <h3>What kept forcing redesigns</h3>
-  </div>
-  <div class="patterns">
-    <div><h4>An agent's words, read as his</h4><p>"A manifest of commits", "never push to Forgejo", "the world is one repo": each was written by a session, carried forward in a brief, and treated by later sessions as Nelson's decision.</p></div>
-    <div><h4>Briefs that lost the conversation</h4><p>A three-line brief, or a review read from the ticket instead of the conversation behind it, carries the conclusion and drops its reasons. The next session then reopens what was settled.</p></div>
-    <div><h4>Running out of room mid-job</h4><p>Hubs and workers hit their context limits partway through, and each handoff could lose something. Notes kept in temporary folders were lost outright.</p></div>
-    <div class="miss"><h4>Checks that tested the wrong thing</h4><p>A dry run that passed 155 checks, none of which covered what the move actually broke. Problems like this are rarer, and they come from verifying the plan instead of the system.</p></div>
-  </div>
-</section>
-
-<section class="part" id="tally">
-  <header><span class="eyebrow">6</span><h2>Final tally</h2></header>
-  <div class="tally">
-    <p class="col"><strong>To be filled when ordos is finished.</strong> The figures here are the ones already known, and they get replaced with final counts once the cleanup and onboarding session closes.</p>
-    <div class="wrap">
-      <table>
-        <thead><tr><th>Measure</th><th>So far (5 December)</th><th>Final</th></tr></thead>
-        <tbody>
-          <tr><td>Repositories in the world</td><td class="num">87 in the ordos organization</td><td class="tbd">to be filled</td></tr>
-          <tr><td>Roles in ordos.exe</td><td class="num">49</td><td class="tbd">to be filled</td></tr>
-          <tr><td>Go ported to Rust</td><td class="num">~231k lines source in scope</td><td class="tbd">to be filled</td></tr>
-          <tr><td>Problems found at the birth</td><td class="num">53 system · 18 agent</td><td class="tbd">to be filled</td></tr>
-          <tr><td>Pull requests landed for ordos</td><td class="tbd">not yet counted</td><td class="tbd">to be filled</td></tr>
-          <tr><td>Agent sessions and worker windows</td><td class="tbd">not yet counted</td><td class="tbd">to be filled</td></tr>
-          <tr><td>Cost</td><td class="tbd">not yet counted</td><td class="tbd">to be filled</td></tr>
-          <tr><td>Date ordos was finished</td><td class="tbd">in progress</td><td class="tbd">to be filled</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<footer class="end">
-  <p>Sources: the work packages behind each phase in Nelson's OpenProject (the join, its critical review, the Go-to-Rust port, anvil's design, topic suites, the ordos project and the birth session's problem tally), his technology-philosophy journal, his knowledge base, ordos's design notes, and infra-bootstrap's repository list.</p>
-  <p>Last updated 5 December 2026.</p>
-</footer>
-
-</main>
+<body>
+  <main>
+    <h1>romaine.life</h1>
+    <p>Welcome! Check out what I've been working on:</p>
+    <ul>
+      <li>
+        <a href="https://homepage.romaine.life">Homepage</a>
+        <a href="https://github.com/romaine-life/my-homepage" class="repo" aria-label="GitHub repo">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://kill-me.romaine.life">Workout Tracker</a>
+        <a href="https://github.com/romaine-life/kill-me" class="repo" aria-label="GitHub repo">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://plants.romaine.life">Plant Monitor</a>
+        <a href="https://github.com/nelsong6/plant-agent" class="repo" aria-label="GitHub repo">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://bender.romaine.life">Q-Learning Visualizer</a>
+        <a href="https://github.com/romaine-life/bender-world" class="repo" aria-label="GitHub repo">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://queens.romaine.life">Eight Queens Solver</a>
+        <a href="https://github.com/romaine-life/eight-queens" class="repo" aria-label="GitHub repo">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/diagrams/">Architecture Diagrams</a>
+      </li>
+      <li>
+        <a href="/string-box/">String Box: the board in 3D</a>
+      </li>
+      <li>
+        <a href="/hearing/">Hearing a tone: how sound becomes notes</a>
+      </li>
+      <li>
+        <a href="https://travel.romaine.life">Travel: trips, leg by leg</a>
+      </li>
+      <li>
+        <a href="/fzh/">Fuzzy Finder Showcase</a>
+        <a href="https://github.com/romaine-life/fzt-showcase" class="repo" aria-label="GitHub repo">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/ordos/">ordos: the road to one program</a>
+      </li>
+    </ul>
+  </main>
 </body>
 </html>

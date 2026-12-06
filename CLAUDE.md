@@ -1,8 +1,17 @@
 # landing-page
 
-Static homepage for romaine.life (apex domain): Nelson's portfolio of the estate (synopsis, the projects a visitor can try, every Forgejo repo, the philosophy, the phases on the way to ordos and a final-tally table). Every link opens signed out; private repos are listed without a link, and repo links go to Forgejo, never GitHub (ORD-52).
+Simple static landing page for romaine.life (apex domain). Lists all apps with links and GitHub repo icons.
 
 Served from AKS (namespace `landing-page`) by a Node+Express container that static-serves `frontend/`. Apex DNS (`romaine.life`) and the Envoy Gateway / cert-manager wiring live in infra-bootstrap; the per-app routing manifests (HTTPRoute, ListenerSet, Certificate, Deployment, Service) live in `k8s/` here.
+
+## Showcasing a project: an entry on the list, a route for the detail
+
+The homepage (`frontend/index.html`) is the list of Nelson's apps and projects, and it is not redesigned. Showcasing one more (an app, an effort, an experiment) is two changes:
+
+1. Add its entry to that list: one `<li>` in the style of the ones already there.
+2. Give it its own route, `romaine.life/<name>/`, built in its own folder the way `string-box/`, `hearing/` and `frontend/ordos/` are, and put the detail on that page. A plain HTML page goes in `frontend/<name>/` and is served as is (like `frontend/ordos/`, with its own stylesheet); one with a build step gets a top-level `<name>/` folder and a Dockerfile stage that copies its `dist` to `frontend/<name>` (like `string-box/` and `hearing/`). Add the route to the self-test's route lists in `backend/server.js`.
+
+Nelson, 2026-12-05 (ORD-52), after a portfolio of the ordos effort was put in place of this homepage: "what i asked for was one new page dedicated to the ordos effort, or set of pages for it", and "i will be doing this again; just adding an app to the list, and getting a route for it that goes into more detail" (kb romaine-life-homepage-list-plus-routes).
 
 ## Change Log
 
@@ -23,10 +32,10 @@ Served from AKS (namespace `landing-page`) by a Node+Express container that stat
 
 - Migrated off Azure Static Web Apps to AKS. Apex `romaine.life` is now served by a Node+Express container (`romainecr.azurecr.io/landing-page`) in namespace `landing-page`, behind the shared Envoy Gateway with a cert-manager-issued cert. Replaced `full-stack-deploy.yml` with `build-and-deploy.yaml`. Frontend build step removed — Express serves `frontend/` directly.
 
-### 2026-12-05
-
-- The homepage became the portfolio (ORD-52): `frontend/index.html` is static HTML styled by `frontend/style.css` (the privacy page keeps the old centered look; the homepage is `body.home`). Its repo lists follow infra-bootstrap's `tofu/forgejo-repositories.tf` and each repo's visibility to a signed-out visitor. kill-me.romaine.life and plants.romaine.life no longer resolve and bender.romaine.life has no working site, so the workout tracker links only its code and the plant monitor and Q-learning visualizer are named as retired.
-
 ### 2026-06-07
 
 - Replaced app-level Kustomize with a Helm chart under `k8s/`. CI now bumps `k8s/values.yaml`, and Argo CD renders the chart directly.
+
+### 2026-12-05
+
+- Added the ordos page at `romaine.life/ordos/` (`frontend/ordos/`, ORD-52): a synopsis, the ordos organization's repos on Forgejo, the philosophy, the phases on the way to ordos and a final-tally table, with its own stylesheet. The homepage is as it was, plus one entry linking it. The page's repo list follows the `ordos/` entries in infra-bootstrap's `tofu/forgejo-repositories.tf`; a repo a signed-out visitor can't open (shell, at-app) is listed without a link.
