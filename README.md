@@ -1,6 +1,6 @@
 # landing-page
 
-Static landing page for [romaine.life](https://romaine.life).
+Static homepage for [romaine.life](https://romaine.life): a portfolio of Nelson's estate, from the projects a visitor can try to every repository on Forgejo and the phases on the way to ordos (ORD-52). `frontend/index.html` is plain HTML with `frontend/style.css` and no script; its repo lists follow infra-bootstrap's `tofu/forgejo-repositories.tf`, a public repo linked to Forgejo and a private one listed without a link, and its final-tally table is filled in when ordos is finished.
 
 Served from AKS (namespace `landing-page`) via a minimal Node+Express container behind the shared Envoy Gateway. CI comes from pipeline-templates' suites (its `fleet.json` entry): the image is built with fzt-browser's files and the String Box model, the npm packages `@romaine-life/fzt-browser` (in `backend/package.json`, served at `/fzh/`) and `@romaine-life/string-box` (in `string-box/package.json`) from Forgejo's registry, run with `--self-test`, pushed to `romainecr.azurecr.io/landing-page`, and pinned in `k8s/values.yaml` by a PR merge-queue lands; Argo CD renders the Helm chart in `k8s/`. A new fzt-browser or String Box release proposes its package as a take-up PR. `npm install` in `backend/` or `string-box/` reads them with the token in `FORGEJO_PACKAGES_TOKEN` (`pull-request check` signs in for you; pipeline-templates `suites/README.md`, npm packages on Forgejo).
 
