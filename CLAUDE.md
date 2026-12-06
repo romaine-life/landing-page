@@ -38,4 +38,4 @@ Nelson, 2026-12-05 (ORD-52), after a portfolio of the ordos effort was put in pl
 
 ### 2026-12-05
 
-- Added the ordos page at `romaine.life/ordos/` (`frontend/ordos/`, ORD-52): a synopsis, the ordos organization's repos on Forgejo, the philosophy, the phases on the way to ordos and a final-tally table, with its own stylesheet. The homepage is as it was, plus one entry linking it. The page's repo list follows the `ordos/` entries in infra-bootstrap's `tofu/forgejo-repositories.tf`; a repo a signed-out visitor can't open (shell, at-app) is listed without a link.
+- Added the ordos page at `romaine.life/ordos/` (`frontend/ordos/`, ORD-52): a synopsis, the ordos organization's repos on Forgejo, the philosophy, the phases on the way to ordos and a final-tally table, with its own stylesheet. The homepage is as it was, plus one entry linking it. The page's repo list follows the `ordos/` entries in infra-bootstrap's `tofu/forgejo-repositories.tf`, and every repo listed links to its code: shell and at-app, the two once private, were made public (ORD-53).

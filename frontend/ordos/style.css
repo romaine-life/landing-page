@@ -127,9 +127,7 @@ ul.repos { display: flex; flex-direction: column; }
 ul.repos li { padding-block: 5px; border-bottom: 1px dashed var(--rule); font-size: 0.92rem; line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
 ul.repos li:last-child { border-bottom: 0; }
 ul.repos .name { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; margin-right: 8px; }
-ul.repos li.private .name { color: var(--ink); font-weight: 400; }
 ul.repos .d { color: var(--muted); }
-.lock { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px; margin-right: 8px; vertical-align: 1px; white-space: nowrap; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips li > * { display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); }
 .chips a:hover { border-color: var(--accent); text-decoration: none; }
