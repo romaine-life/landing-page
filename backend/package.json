@@ -9,8 +9,8 @@
     "test": "node --test server.test.js"
   },
   "dependencies": {
-    "@ordos/logline": "0.1.11",
-    "@romaine-life/fzt-browser": "0.1.203",
+    "@ordos/logline": "0.1.12",
+    "@romaine-life/fzt-browser": "0.1.205",
     "express": "^4.22.2"
   },
   "engines": {
