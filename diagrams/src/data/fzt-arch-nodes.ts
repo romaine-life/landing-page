@@ -25,7 +25,7 @@ export const fztArchNodes: FztArchNode[] = [
     data: {
       label: 'core/',
       description: 'State management, scoring, tree logic, style constants, TreeProvider interface, key handlers, DirProvider',
-      pkg: 'forgejo.romaine.life/ordos/fzt/core',
+      pkg: 'forgejo.romaine.life/ix/fzt/core',
       category: 'package',
     },
   },
@@ -39,7 +39,7 @@ export const fztArchNodes: FztArchNode[] = [
     data: {
       label: 'render/',
       description: 'Canvas interface, MemScreen, ANSI serialization, Session (headless), structured data API',
-      pkg: 'forgejo.romaine.life/ordos/fzt/render',
+      pkg: 'forgejo.romaine.life/ix/fzt/render',
       category: 'package',
     },
   },
@@ -53,7 +53,7 @@ export const fztArchNodes: FztArchNode[] = [
     data: {
       label: 'internal/tui/',
       description: 'Terminal frontend: tcellCanvas, draw functions, Run/RunInline, raw terminal I/O',
-      pkg: 'forgejo.romaine.life/ordos/fzt/internal/tui',
+      pkg: 'forgejo.romaine.life/ix/fzt/internal/tui',
       category: 'package',
     },
   },

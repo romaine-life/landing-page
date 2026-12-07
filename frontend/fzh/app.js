@@ -164,7 +164,7 @@ function buildCommandHistory() {
   const history = [
     { cmd: "type README.TXT", output: "fzt \u2014 A {fuzzy finder}(https://github.com/junegunn/fzf) with hierarchical navigation.\nType to search, arrow keys to navigate, Enter to drill in or open." },
     { cmd: "dir /B *.LNK", links: [
-      { text: "Forgejo", href: "https://forgejo.romaine.life/ordos/fzt" },
+      { text: "Forgejo", href: "https://forgejo.romaine.life/ix/fzt" },
       { text: "Source", href: "https://forgejo.romaine.life/romaine-life/fzt-showcase" },
       { text: "YAML", id: "btn-toggle-yaml" },
     ]},
