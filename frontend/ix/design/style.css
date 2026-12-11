@@ -1,0 +1,85 @@
+/* romaine.life/ix/design/: ix.md, the C world's design document, read top to bottom (rendered by tools/render-ix-design.py).
+   Layout: a sticky table of contents beside a 68ch column; on phones the contents sit above it.
+   Nelson's own words are marked as his: inline as <q class="his">, in his colour; his emphasis is <em>, so the quote itself is upright. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1b2330;
+  --muted: #5a6677;
+  --rule: #d9dee6;
+  --accent: #2f5fd0;
+  --his: #7a3fb0;
+  --code-bg: #eceff4;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11151c; --surface: #171c25; --ink: #e3e8f0; --muted: #98a3b4;
+    --rule: #2a313d; --accent: #8fb0ff; --his: #c9a2f0; --code-bg: #212836;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap {
+  max-width: 1120px; margin: 0 auto; padding-block: 40px 80px;
+  display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px;
+}
+header.doc { grid-column: 1 / -1; display: grid; gap: 6px; border-bottom: 1px solid var(--rule); padding-bottom: 20px; }
+header.doc .eyebrow, header.doc .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+header.doc .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+header.doc .eyebrow a, header.doc .meta a { color: inherit; }
+header.doc h1 {
+  font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15; margin: 0; text-wrap: balance;
+}
+nav.toc { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); align-self: start; }
+nav.toc h2 {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 10px; font-weight: 500;
+}
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+nav.toc a {
+  display: block; padding: 3px 8px; border-left: 2px solid transparent;
+  font-family: var(--display); font-weight: 500; font-size: 15px; color: var(--muted); text-decoration: none;
+}
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); border-left-color: var(--accent); outline: none; }
+main { min-width: 0; max-width: 68ch; }
+main h2 {
+  font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.2;
+  margin: 48px 0 12px; padding-top: 12px; border-top: 1px solid var(--rule); text-wrap: balance;
+}
+main h3 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 28px 0 8px; }
+main p { margin: 0 0 14px; }
+main ul, main ol { margin: 0 0 16px; padding-left: 22px; }
+main li { margin: 4px 0; }
+main li > ul, main li > ol { margin: 6px 0; }
+main p.cont { margin: 8px 0 4px; }
+main strong { font-weight: 600; }
+code {
+  font-family: var(--mono); font-size: .86em; background: var(--code-bg);
+  padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere;
+}
+a { color: var(--accent); }
+
+/* Nelson's words: his colour, corrected (kb quoting-nelson-verbatim); his emphasis in italics. */
+q { quotes: "\201C" "\201D" "\2018" "\2019"; }
+q.his, .his-c { color: var(--his); }
+q.his em { font-style: italic; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px 60px; }
+  nav.toc { position: static; border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
+  nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  body { font-size: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

@@ -14,13 +14,14 @@
 <header class="top">
   <span class="eyebrow"><a href="/">romaine.life</a> · personal software, one user · updated 10 December 2026</span>
   <h1>ix</h1>
-  <p class="lede">Nelson's home estate: a self-hosted software organization with one user in it, built mostly by AI agents working from his written-down intent. Its terminal apps are becoming one program, a world called ix (it was called ordos until 6 December), and that world is now being rewritten from Rust in C. This page covers what it is, its repos, why it exists, and the phases it went through, every redesign included.</p>
+  <p class="lede">Nelson's home estate: a self-hosted software organization with one user in it, built mostly by AI agents working from his written-down intent. Its terminal apps are becoming one program, a world called ix (it was called ordos until 6 December), and that world is now being rewritten from Rust in C. This page covers what it is, its repos, why it exists, and the phases it went through, every redesign included. The world's design itself is in <a href="/ix/design/">its design document</a>.</p>
   <nav class="toc" aria-label="Sections">
     <a href="#synopsis">1 Synopsis</a>
     <a href="#repos">2 Repos</a>
     <a href="#philosophy">3 Philosophy</a>
     <a href="#phases">4 Phases and progress</a>
     <a href="#tally">5 Final tally</a>
+    <a href="/ix/design/">The design document →</a>
   </nav>
 </header>
 
@@ -29,7 +30,7 @@
   <div class="col stack">
     <p>romaine.life is everything Nelson runs for himself. That means his own Forgejo (a self-hosted git forge), a Kubernetes cluster in the house, a NAS, four home PCs, a phone, the house's lights, a treadmill's console and a hexaphonic guitar pickup. There's a workout tracker built around his own 17-day training cycle, a TV-show rotation player, a mail client, a guitar tuner, a Slay the Spire 2 stats mod, and the terminal, menus and Claude harness he works in all day.</p>
     <p>None of it is built for anyone else. Nelson calls this <em>personal software</em>: software designed for one person. It became practical because agents can now do most of the building and upkeep. Behind it is a whole software organization with one person in it. It has CI, signed releases, a package manager, a merge queue, an issue tracker, a knowledge base of his decisions, and journals of his reasoning, so that an agent that isn't him can carry out what he means.</p>
-    <p>At its centre is <strong>ix</strong>. Every app and tool of his that lives in the terminal is compiled into one program, <span class="mono">ix.exe</span>. Every running process is a copy of it started in a role, the way Chrome runs many copies of itself. Nelson calls it a world: a place with rules, where his apps are capabilities of the world and not separate products that happen to share a screen. It was first named ordos, after one of the houses in the PC game Dune II. On 6 December he saw that a world should carry a planet's name, not a house's, and it became ix, after the planet Ix from Dune.</p>
+    <p>At its centre is <strong>ix</strong>. Every app and tool of his that lives in the terminal is compiled into one program, <span class="mono">ix.exe</span>. Since 10 December it is also one process: every app runs inside it on its own thread, and instead of the operating system keeping apps apart, the world promises to recover from any crash. Nelson calls it a world: a place with rules, where his apps are capabilities of the world and not separate products that happen to share a screen. It was first named ordos, after one of the houses in the PC game Dune II. On 6 December he saw that a world should carry a planet's name, not a house's, and it became ix, after the planet Ix from Dune.</p>
     <p>The world has been born once already. Its first version, written in Rust and still called ordos, reached all four home PCs on the night of 4 December. On 7 December Nelson decided the world would be written in C instead, and he froze the Rust world the same day, with no fixes and no stopgaps. Since then each component has been ported to C by its own pull request, with its own tests ported alongside as the bar, and built by an engine of the estate's own, Ammon, instead of Cargo. By the evening of 10 December, 86 of the 88 components were in C. When the last ones land, the C world is built whole for the first time and replaces the Rust one on every PC at once, with no undoing: a birth, not a transfer. Until then he works in plain Windows Terminal. The old terminal was taken off all four PCs on 10 December.</p>
   </div>
   <div class="facts" role="list">
@@ -57,12 +58,12 @@
             <li><a class="name" href="https://forgejo.romaine.life/ix/language">language</a><span class="d">The typed requests and answers the world's pieces speak (was at-protocol).</span></li>
             <li><a class="name" href="https://forgejo.romaine.life/ix/platform">platform</a><span class="d">The Windows layer: pseudo-consoles, pipes, jobs, the crash handler, the keyboard hook. The only way the world calls the OS.</span></li>
             <li><a class="name" href="https://forgejo.romaine.life/ix/move">move</a><span class="d">The conductor of a release: the world moving itself onto a new build.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ix/requests">requests</a><span class="d">The language's side inside the sessions process.</span></li>
+            <li><a class="name" href="https://forgejo.romaine.life/ix/requests">requests</a><span class="d">The language's side inside sessions.</span></li>
             <li><a class="name" href="https://forgejo.romaine.life/ix/flight">flight</a><span class="d">Diagnostics: the flight record, key trace and output recording.</span></li>
             <li><a class="name" href="https://forgejo.romaine.life/ix/replicant">replicant</a><span class="d">A candidate ix build trying to be ix, for tests.</span></li>
             <li><a class="name" href="https://forgejo.romaine.life/ix/shell">shell</a><span class="d">The world's own shell, a fork of brush.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ix/entry">entry</a><span class="d">The sessions role's entry: every piece registered, and the world's built-ins.</span></li>
-            <li><a class="name" href="https://forgejo.romaine.life/ix/launcher">launcher</a><span class="d">The role dispatch: what starts each copy of ix.exe in its role.</span></li>
+            <li><a class="name" href="https://forgejo.romaine.life/ix/entry">entry</a><span class="d">The world's start and its table of apps.</span></li>
+            <li><a class="name" href="https://forgejo.romaine.life/ix/launcher">launcher</a><span class="d">The first thing ix.exe runs: what each command line starts, inside the one process.</span></li>
             <li><a class="name" href="https://forgejo.romaine.life/ix/install">install</a><span class="d">The world's registrations on a PC once a release is installed.</span></li>
           </ul>
           <h4 class="later">Tools taken over · 7</h4>
@@ -415,11 +416,23 @@
       </div>
     </article>
 
+    <article class="phase">
+      <span class="when">10 December</span>
+      <div class="body">
+        <h3>One process</h3>
+        <p>The world stopped being many processes, one per role, and became one. An operating system keeps every app alone in its own process so the machine survives any one of them. The world makes a different promise: any part may fail, and the whole comes back. Every app keeps a save in memory and is restored from it after a crash, and the only other processes are outsiders, such as Claude Code, and what Windows won't let share the session.</p>
+        <blockquote class="his"><p>What if the whole ecosystem made a promise that it could recover from a crash at ease? And what if the cost of forcing that isolation was a land of strangers?</p><footer>Nelson, 10 December</footer></blockquote>
+        <ul class="turns">
+          <li><span class="tag insight">Insight</span>Pieces that share a process share more than a release: <q class="his">not just in their bytes tied by a release, but <em>literally built alongside one another and running in the same process</em>. That is the strongest guarantee you can have that these two speak the same language.</q> The window is part of it too, closing gracefully and reopening on a release. A core with separate app processes was weighed and set aside, because it brings back the version skew and the boundary the world exists to remove.</li>
+        </ul>
+      </div>
+    </article>
+
     <article class="phase now">
       <span class="when">Now</span>
       <div class="body">
         <h3>Toward the second birth</h3>
-        <p>Two components are still being ported: the Claude harness's last start option, and the pixel-art backgrounds, coming to C straight from Go. ix itself still has to declare the world's apps in C. Then comes one final session, as at the first birth. It sets up the batch and release jobs, builds the whole world once and fixes what integration finds. Then every PC cuts over at once, with no undoing. Nothing reaches the PCs until every piece is judged ready.</p>
+        <p>Two components are still being ported: the Claude harness's last start option, and the pixel-art backgrounds, coming to C straight from Go. ix itself still has to declare the world's apps in C. Then comes one final session, as at the first birth. It sets up the batch and release jobs, builds the whole world once and fixes what integration finds. Then every PC cuts over at once, with no undoing. The plan for all of it is in <a href="/ix/design/">the design document</a>. Nothing reaches the PCs until every piece is judged ready.</p>
       </div>
     </article>
   </div>
@@ -462,7 +475,7 @@
 </section>
 
 <footer class="end">
-  <p>Sources: the work packages behind each phase in Nelson's OpenProject (the join, its critical review, the Go-to-Rust port, anvil's design, topic suites, the ix project, the plan for ix in C, and the first birth's problem tally), his technology-philosophy journal, his knowledge base, the world's design notes, the C conversion's progress counts, and the ix organization on Forgejo.</p>
+  <p>Sources: the work packages behind each phase in Nelson's OpenProject (the join, its critical review, the Go-to-Rust port, anvil's design, topic suites, the ix project, the plan for ix in C, and the first birth's problem tally), his technology-philosophy journal, his knowledge base, the world's design notes, the C conversion's progress counts, the ix organization on Forgejo, and <a href="/ix/design/">ix.md</a>.</p>
   <p>Last updated 10 December 2026.</p>
 </footer>
 

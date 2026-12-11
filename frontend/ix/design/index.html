@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ix design document</title>
+  <meta name="description" content="ix.md, the design document of Nelson's world: one process, its build in C, its queue and its move.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="doc">
+    <span class="eyebrow"><a href="/">romaine.life</a> · <a href="/ix/">ix</a> · the design document</span>
+    <h1>ix: the world, its one process, its build in C, its queue and its move</h1>
+    <span class="meta">ix.md in <a href="https://forgejo.romaine.life/ix/ix/src/branch/c-ixexe/ix.md">ix/ix</a> (the C world's branch until birth), as of 10 December 2026, commit 1d7869d · Nelson's words are in <span class="his-c">this colour</span>, with spelling, capitals and punctuation corrected and his emphasis in italics</span>
+  </header>
+  <nav class="toc" aria-label="Sections">
+    <h2>Sections</h2>
+    <ol>
+<li><a href="#0-why">0. Why</a></li>
+<li><a href="#1-the-choices-in-one-place">1. The choices in one place</a></li>
+<li><a href="#2-the-repos">2. The repos</a></li>
+<li><a href="#3-versions-the-queue-and-releases">3. Versions, the queue and releases</a></li>
+<li><a href="#4-one-process-apps">4. One process, apps</a></li>
+<li><a href="#5-what-is-in-the-world">5. What is in the world</a></li>
+<li><a href="#6-the-record">6. The record</a></li>
+<li><a href="#7-the-move">7. The move</a></li>
+<li><a href="#8-building-ammon">8. Building: Ammon</a></li>
+<li><a href="#9-writing-world-c">9. Writing world C</a></li>
+<li><a href="#10-panes-and-the-tui-library">10. Panes and the TUI library</a></li>
+<li><a href="#11-after-birth-the-shared-terminal">11. After birth: the shared terminal</a></li>
+<li><a href="#12-birth-and-delivery">12. Birth and delivery</a></li>
+<li><a href="#13-open">13. Open</a></li>
+    </ol>
+  </nav>
+  <main>
+<p>Nelson's north-star document for ix (kb <code>ordos-work-starts-from-design-doc</code>): every change to the world starts here. It replaces ordos.md (in ix/launcher, which stays frozen as history) for the C world that the 2026-12-07 decision began (kb <code>world-converts-to-c</code>, plan ORD-129). Each decision names the kb record or work package it comes from. A point nothing settles is listed in §13.</p>
+<p>The kb treats “ordos” and “ix” as the same word in search (kb <code>ordos-ix-alias-not-rename</code>), so older records that say ordos still answer.</p>
+<h2 id="0-why">0. Why</h2>
+<p>Nelson's terminal is not a terminal that runs apps. It is a world with rules, and his apps are capabilities of it, baked in the way an OS's own programs are: <q class="his">There is <em>no</em> concept of not having one of the apps I build; those aren't optional apps. They are baked in, the way starting programs are baked into an OS.</q> (kb <code>ordos-ships-whole</code>)</p>
+<p>Every choice is judged by one test: <strong>does it keep any piece of the world treating another piece as a stranger?</strong> So these are wrong answers here, even where they are normal practice elsewhere:</p>
+<ul>
+<li>a handshake or version check between pieces;</li>
+<li>a configurable program or a fallback;</li>
+<li>escape-code parsing between our own pieces, or tools shelling out and parsing text;</li>
+<li>compatibility layers for an older build of our own code;</li>
+<li>staged rollouts, or keeping the old path “just in case”.</li>
+</ul>
+<p><strong>Why C.</strong> In December 2026 the world moved from Rust to C. Nelson decided it on paper, by four criteria (kb <code>world-language-criteria</code>):</p>
+<ul>
+<li>fast iteration;</li>
+<li>freedom and control;</li>
+<li>elegance;</li>
+<li><q class="his">focusing on fundamentals and not the flavor of the week</q>.</li>
+</ul>
+<p>Knowledge the world demands should still be worth something in ten years. C is the mountain: fifty years old, the interface every OS speaks, the knowledge of how the machine works. Rust's checks are real, but its ecosystem decides for you. Most of the world's build pain had been Cargo deciding things that didn't fit. C makes the decisions Nelson's: <q class="his">If I have to work hard to decide, but eventually I get the tool that matched, and it matched because I chose it and not because I got lucky, that's what's important.</q> The choices are counted in ORD-129's decision ledger.</p>
+<p>Undefined behaviour is not feared. It is detected and studied: <q class="his">I <em>want</em> the undefined behavior. I want the chaos.</q> The world builds the tools that make it visible (§9).</p>
+<p><strong>Why one process.</strong> On 2026-12-10 the world stopped being many processes (roles) and became one (kb <code>c-world-is-one-process</code>). The OS's promise is isolation: every app alone in its process, so the machine survives any one of them. The world makes a different promise, recovery: any part may fail, and the whole comes back at ease. <q class="his">What if the whole ecosystem made a promise that it could recover from a crash at ease? And what if the cost of forcing that isolation was a land of strangers?</q> Pieces built alongside one another and running in one process is the strongest guarantee there is that they speak the same language. The world takes over the part of an OS that manages its workloads, and only where it knows something the OS can't; everything else stays with Windows (kb <code>c-world-take-over-os-only-where-world-knows-more</code>): <q class="his">The parts we reinvent, we <em>do</em> reinvent with a clear agenda to do things our way and get value.</q></p>
+<h2 id="1-the-choices-in-one-place">1. The choices in one place</h2>
+<ul>
+<li><strong>ix is one per PC</strong>, and everything in it goes by its own name (tuimail, kb, at-claude), never “ix kb” (kb <code>ordos-how-we-talk</code>, <code>ordos-names-stand-alone</code>).</li>
+<li><strong>One process, <code>ix.exe</code>.</strong> Every app runs inside it, on its own thread. The only other processes are outsiders and what the OS won't let share the desktop session (§4).</li>
+<li><strong>All of the world's own code is C23, built by clang</strong> (kb <code>c-world-standard-c23</code>, <code>c-world-compiler-clang</code>). On Windows the toolchain is llvm-mingw, and nothing from Visual Studio is involved (kb <code>c-world-windows-abi-mingw</code>).</li>
+<li><strong>The world's pieces are separate repos in the Forgejo organization <code>ix</code>.</strong> No component is primary (kb <code>world-no-primary-component</code>). <code>ix/ix</code> is the wrapper where they meet (§2).</li>
+<li><strong>The build is Ammon,</strong> a toolchain program past the fence that Nelson owns. Every step is keyed on a hash of its inputs (§8, kb <code>c-world-build</code>).</li>
+<li><strong>Components reach the world as versioned OCI artifacts.</strong> The world's list is versions and digests, and a change costs what it touched (§3, kb <code>world-components-versioned-oci-artifacts</code>).</li>
+<li><strong>anvil, itself in C, runs the world's queue:</strong> branches, then component PRs as a set, then the pool, then the ix/ix PR, then one batch built and tested together, landing as one event (§3, kb <code>anvil-to-c-carries-c-world-queue</code>).</li>
+<li><strong>A release is the whole shipped list or nothing</strong> (kb <code>ordos-ships-whole</code>).</li>
+<li><strong>Every release moves the whole world</strong> in place onto the new <code>ix.exe</code>, behind a notice (§7). One version runs at a time.</li>
+<li><strong>Every app saves and restores itself</strong> at a stopping spot, for the move and for recovery from a crash (§7).</li>
+<li><strong>Hangs are designed out,</strong> not timed out (§9).</li>
+<li><strong>Stranger relationships are made impossible, not only hunted.</strong> ix/platform is the only way out of a piece, and the checker refuses any other (§9, kb <code>c-world-strangers-enforced</code>).</li>
+<li><strong>Programs outside the world follow into C,</strong> and take world libraries the same way ix does (kb <code>c-world-outside-consumers-simplest</code>).</li>
+</ul>
+<h2 id="2-the-repos">2. The repos</h2>
+<ul>
+<li><strong>The world:</strong> the organization <code>ix</code>, each repo under its own short name (kb <code>ordos-forgejo-org</code>). The pieces stay separate repos, a landscape (kb <code>repos-stay-separate-landscape</code>). A new package can start in its own repo, placed on its merits (kb <code>new-package-library-get-own-repo</code>).</li>
+<li><strong>The bottom of the graph:</strong><ul>
+<li><strong>ix/base</strong> holds the few types every component speaks: the status enum and <code>STATUS</code>, <code>str</code> (pointer and length), <code>struct error</code>, the growable <code>struct buf</code>, and the allocator interface with its test-build tracking. It makes no OS calls (kb <code>c-world-base-library</code>).</li>
+<li><strong>ix/platform</strong> is the only door to the OS: the Windows layer, POSIX, pseudo-consoles, pipes, jobs, the crash handler, keys, threads, mutexes, condition variables, the blocking queue, and outsiders (§4.4). Nothing above it calls an OS directly, except marked OS files (§9).</li>
+</ul>
+</li>
+<li><strong>The rest of the world:</strong><ul>
+<li><strong>The core:</strong> language, sessions (tmux's core), requests, flight, move, save (each app's save and its checkpoint), entry (the world's start and its app table), window (Rio's descendant) and shell (brush's descendant). ix/roles is gone: its app table and starts are entry's, and its records of outsiders are the door's (§4.4).</li>
+<li><strong>The world's libraries:</strong> ix/tui (§10), ix/decl (§9) and the others.</li>
+<li><strong>Every app and tool.</strong> The lock-style list in ix/ix (§3) is the inventory, and this document doesn't repeat it.</li>
+</ul>
+</li>
+<li><strong>ix/ix, the wrapper:</strong> where the components meet. Since Rust it is thin C (kb <code>c-world-build</code>, <code>ix-declares-top-level-apps-in-rust</code>):<ul>
+<li>the component list;</li>
+<li>the outside list (<code>release/outside.pin</code>);</li>
+<li>the apps declared in code: names, entry functions, how the world runs each;</li>
+<li>the world's build description, which Ammon runs;</li>
+<li>the icon and manifest;</li>
+<li>at-app.toml;</li>
+<li>this document.</li>
+</ul>
+</li>
+</ul>
+<p>No component declares its own place in the world: <q class="his">Does my wood need to declare that it's going to be put into the roof?</q></p>
+<ul>
+<li><strong>Past the fence</strong> (romaine-life and the rest): the toolchain and machinery that put the world on a PC or build it.<ul>
+<li><strong>The toolchain:</strong> Ammon (<code>romaine-life/ammon</code>) and the house checker (<code>romaine-life/c-checker</code>).</li>
+<li><strong>The machinery:</strong> anvil, pipeline-templates, at-update, home-sync and sign-build.</li>
+<li><strong>The machine's background programs and the cluster services.</strong></li>
+</ul>
+</li>
+</ul>
+<p>A program past the fence reaches the world the way a person does: through its commands, or through world libraries taken by digest. There is no named collection for these. The boundary is too hard to draw, and they stay where they are (kb <code>no-named-collection-outside-world</code>).</p>
+<h2 id="3-versions-the-queue-and-releases">3. Versions, the queue and releases</h2>
+<h3 id="31-versions-are-metadata-digests-are-identity">3.1 Versions are metadata; digests are identity</h3>
+<ul>
+<li><strong>No component names a version of another</strong> (kb <code>world-components-no-version-pins</code>). A component says which world libraries and outside libraries it uses, not their versions.</li>
+<li><strong>Each landing cuts a numbered tag</strong> (<q class="his">I want version 1.5.3</q>). The number is metadata: <q class="his">We don't <em>pin</em> the commit; it's just metadata</q>.</li>
+<li><strong>A component reaches the world as an OCI artifact of one landed commit</strong> (kb <code>c-world-component-artifacts</code>):<ul>
+<li>It lives in Forgejo's package registry, cached by Artifact Keeper.</li>
+<li>It has layers for the files the build reads, for the tests, and for the rest, so a docs-only commit leaves the build layer's digest unchanged.</li>
+<li>Its annotations carry the commit, the tag and the source repo.</li>
+<li>It is pushed and pulled through the OCI HTTP API directly.</li>
+</ul>
+</li>
+<li><strong>ix/ix's component list names each component by version and build-layer digest:</strong> <code>&lt;owner/repo&gt; v&lt;version&gt; sha256:&lt;digest&gt;</code>. A batch's PR diff reads as versions increasing. Underneath all the machinery, git sees ix take new versions of its inputs, one PR per batch, which is how the madness is tracked.</li>
+<li><strong>Outside code</strong> (vendored C libraries, pinned data such as Unicode tables and the beat model) is on one list, <code>release/outside.pin</code> in ix/ix. Each entry is pinned by URL and SHA-256, with its one configuration.<ul>
+<li>Every outside byte entering the world is on that list. There is one copy and one configuration of each library in ix.exe, the union of what components need, and the build refuses two (kb <code>c-world-outside-code</code>, <code>world-outside-crates-one-list</code>).</li>
+<li>Before birth the list is read from ix/ix's C branch, because a push to the frozen Rust root's main would start a Rust release.</li>
+</ul>
+</li>
+</ul>
+<h3 id="32-the-queue-anvil">3.2 The queue (anvil)</h3>
+<p>Nelson's process (kb <code>world-change-branches-to-anvil-pool-on-main</code>, <code>world-queue-batches-one-event</code>):</p>
+<ol>
+<li><strong>Branches.</strong> An agent makes the branches it wants in one batch, always from main.</li>
+<li><strong>Ask anvil.</strong> It signals anvil to take them as a change. It doesn't write PRs or pick versions (<q class="his">Managing version numbers doesn't hold up in a busy system</q>).</li>
+<li><strong>Component PRs as a set.</strong> anvil opens them together, and each runs its repo's quick checks (the C suite: build, checker, its tests under the sanitizers). When all are green, anvil squashes each onto its main (the pool), tags it, and publishes its artifact. That forms the input code side.</li>
+<li><strong>The ix/ix PR.</strong> anvil opens it, moving the version and digest lines.</li>
+<li><strong>Built and tested together.</strong> A running batch is never interrupted. Arrivals wait, then everything waiting is built as one batch, and only the top of the staircase is tested.
+   - <strong>A passing batch</strong> lands as one event: members first, ix/ix's list last.
+   - <strong>A failing batch</strong> is evicted whole. anvil writes revert commits on members' mains (main stays append-only) and restores each author's branch for a fix. There is no bisecting: <q class="his">The current issue should just be fixed</q>.</li>
+</ol>
+<p>A world repo's main is an automation branch, written only by the queue.</p>
+<h3 id="33-the-batch-and-the-release">3.3 The batch and the release</h3>
+<ul>
+<li><strong>The batch's build is Ammon's,</strong> on ix/ix's batch commit (ORD-136). Ammon:<ol>
+<li>pulls each digest into a warm folder, writing only files whose content changed;</li>
+<li>reruns only steps whose inputs changed;</li>
+<li>links ix.exe once;</li>
+<li>tests exactly the components whose compiled inputs changed, under the sanitizers;</li>
+<li>prebuilds the release once, stamped with the batch's tag (in one generated unit, so only it and the link rebuild), with a PDB, and signed (kb <code>world-release-built-once-by-prebuild</code>).</li>
+</ol>
+</li>
+<li><strong>When nothing compiled changed</strong> (the link step's input hash is unchanged), the batch lands with no release.</li>
+<li><strong>The release run</strong> publishes the prebuilt files and the pinned files without building again, then delivers through at-update.</li>
+</ul>
+<h2 id="4-one-process-apps">4. One process, apps</h2>
+<h3 id="41-one-process">4.1 One process</h3>
+<p>The world is one process, <code>ix.exe</code> (kb <code>c-world-is-one-process</code>): the window, sessions, every app and tool. An app is an entry function called inside it, on its own thread, and talks to the rest of the world by direct calls and in-process queues, with the language's generated records and nothing packed. The window is in it too: on a release it closes gracefully and reopens like every other part.</p>
+<p>Nothing is split out for convenience. A separate process needs a reason the whole can't answer:</p>
+<ul>
+<li><strong>an outsider</strong> (§4.4): Claude Code, pwsh, a program a person typed;</li>
+<li><strong>what the OS won't let share the desktop session's process:</strong> something elevated, or running as another account, or that must run while the world is down (a scheduled task where a timer in the world can't do it).</li>
+</ul>
+<p>A core with leaf apps built against it was weighed and rejected: a leaf built against <em>a version</em> of the core brings back version skew and a boundary to track.</p>
+<h3 id="42-starting-an-app">4.2 Starting an app</h3>
+<ul>
+<li><strong>The app table.</strong> It is generated from the apps ix/ix declares, and lives in entry. Starting an app is a call, on its own thread. Its life is its starter's (kb <code>ordos-container-is-lifetime</code>, carried over to threads): ending something ends what it started.</li>
+<li><strong>The command line.</strong> Every command is a noun, then a verb (<code>pane split -h</code>, <code>ix move</code>). Each noun is owned by one piece (kb <code>ordos-command-names</code>). What tmux called a window is a tab; “window” means only the desktop window.</li>
+<li><strong>A command typed outside the world</strong> (<code>kb search</code> in pwsh, a scheduled task, Claude Code's hooks) starts <code>ix.exe</code> as a second, short-lived process. A bare name (<code>kb</code>, <code>fzt</code>) is a hard link to <code>ix.exe</code> on Windows and a symlink elsewhere, dispatched on argv[0], busybox-style; <code>ix install</code> makes the links. Such a command runs standalone when it needs no world state, and speaks to the world through the language when it does. It is the same build either way.</li>
+<li><strong>A Windows app opened from inside the world</strong> (Chrome, Explorer, mGBA) is handed to Windows through <code>outside open</code> and is no longer the world's (kb <code>ordos-windows-apps-handed-to-windows</code>).</li>
+</ul>
+<h3 id="43-the-windows-subsystem">4.3 The Windows subsystem</h3>
+<p><code>ix.exe</code> is console-subsystem, with the manifest's <code>consoleAllocationPolicy</code> set to <code>detached</code>. A shell waits for a command typed outside the world and sees its output and exit code. A logon task, shortcut or Explorer launch gets no console. Outsiders in panes have their own pseudo-console. The manifest also sets the UTF-8 active code page (kb <code>c-world-unicode</code>).</p>
+<h3 id="44-outsiders-one-door">4.4 Outsiders: one door</h3>
+<p>The world starts outsiders through one door: <strong><code>platform_run_outsider</code></strong> (kb <code>c-world-strangers-enforced</code>). An OS pipe or socket exists only where an outsider, another PC or a command typed outside the world is at the other end (kb <code>c-world-api-clients-speak-the-api</code>).</p>
+<ul>
+<li><strong>Who may call it:</strong> ix/shell, for a program a person typed (the outside world's tools of the trade), and a short list of named exceptions decided per site (kb <code>c-world-outside-doors</code>). c-checker's outsider list is their record, one line per site with its reason.</li>
+<li><strong>Claude Code:</strong> started only through ix/claude-call (kb <code>world-starts-claude-through-claude-call</code>); at-claude goes through it too.</li>
+<li><strong>What it refuses:</strong> world app names. An app is always a call.</li>
+<li><strong>What it records:</strong> every start, in the door's records. Who the outsiders are has one answer.</li>
+<li><strong>What it does not cover:</strong><ul>
+<li>Panes get no exception (<q class="his">I would just fork vim if I wanted it</q>).</li>
+<li>ssh is a library, not an outsider: ix/ssh-world for programs. A person's interactive ssh (phone, romaine-auth ssh) stays on the door (kb <code>world-speaks-ssh</code>).</li>
+<li>OS tools are platform calls.</li>
+<li>Shells are never started to run something.</li>
+</ul>
+</li>
+</ul>
+<h3 id="45-a-pane-and-the-apps-life">4.5 A pane, and the app's life</h3>
+<ul>
+<li><strong>A pane runs a world app, drawing natively and in process (§10), or Claude Code</strong> (ORD-109). The world's shell is a world app; what it runs for a person is its own to show (§10).</li>
+<li><strong>The life of the app manages the tab.</strong> When a pane's app returns 0, or its outsider exits 0, the pane closes. Anything else leaves the pane showing its exit message (kb <code>app-life-manages-the-tab</code>).</li>
+<li><strong>A pane sets the world's names only</strong> (<code>IX</code>). <code>IX_PANE</code> is dropped: a pane is found through the world's records, not by a variable (ORD-166, ORD-253). No <code>TMUX</code> or <code>TERM_PROGRAM=tmux</code> (kb <code>ordos-panes-no-tmux-variables</code>).</li>
+</ul>
+<h2 id="5-what-is-in-the-world">5. What is in the world</h2>
+<ul>
+<li><strong>Every component on ix/ix's list.</strong> That includes the world's own shell, typed <code>shell</code> and never called where a program call fits (kb <code>ordos-shell-name</code>, <code>ordos-shells-not-trusted</code>), and the shell tools baked in (starship, zoxide, atuin, ripgrep, lsd, bat).</li>
+<li><strong>Test worlds are replicants</strong> (kb <code>ordos-replicant</code>): a candidate build with a lifespan, reached by agents only through <code>replicant run</code>. A component's own tests that need a running world start one in process, walled off from the real world, and end it with the test (ORD-492).</li>
+<li><strong>Forks are trimmed to what the world uses before they are ported,</strong> then owned outright (kb <code>c-world-forks-trimmed-before-port</code>, <code>c-world-forks-owned</code>):<ul>
+<li>Each fork's port starts with a census whose keep/drop list Nelson approves.</li>
+<li>The dropped features are written into the repo's README.</li>
+<li>No upstream is tracked. The README names what it was ported from.</li>
+<li>starship keeps its six modules. atuin keeps history and search.</li>
+</ul>
+</li>
+<li><strong>Guests.</strong> A guest is a program or library the world doesn't build. <q class="his">I don't want guests to pay rent. I just want new residents.</q> (kb <code>ordos-no-guests</code>). Today, pinned beside ix.exe by hash:<ul>
+<li><code>conpty.dll</code> and <code>OpenConsole.exe</code>. Windows' own ConPTY was tested and ruled out (ORD-156). Building it from Microsoft's source is ORD-181.</li>
+<li><code>onnxruntime.dll</code>, through its C API.</li>
+<li>The beat model.</li>
+</ul>
+</li>
+</ul>
+<p>Vendored C source that the world compiles is a resident (§3.1).</p>
+<h2 id="6-the-record">6. The record</h2>
+<p>The build writes the record, which lives only inside <code>ix.exe</code> (kb <code>ordos-no-generated-json-files</code>): <code>ix version --record</code> prints the release's tag and what it was built from, and <code>ix version --licenses</code> every licence notice the world ships (kb <code>c-world-licences</code>).</p>
+<p>It no longer says which part changed. Every release moves the whole world (§7), so per-role input hashes and roles reporting them (kb <code>move-decides-role-needs-moving</code>) are gone. Ammon's step hashes still decide what rebuilds (§8).</p>
+<h2 id="7-the-move">7. The move</h2>
+<ul>
+<li><strong><code>ix install</code>,</strong> which at-update runs once a release is installed, registers what the world declares (links, the Start entry, the tasks that must stay outside the world, files and settings), then asks the running world to move onto its new build (kb <code>at-update-no-special-ordos</code>). install may run elevated, so it never starts the world's parts itself; the world starts everything, as Nelson, on his desktop.</li>
+<li><strong>Every release moves the whole world,</strong> and every release is felt (kb <code>c-world-release-notice</code>): <q class="his">I like the thought that a change to any part of the world is felt.</q><ol>
+<li><strong>The notice.</strong> 30 s, then Enter moves now. Esc puts it off until Nelson is idle (no typing, no Claude mid-turn), when it moves by itself.</li>
+<li><strong>Stopping spots.</strong> When the notice starts, every app heads for its stopping spot. A busy loop reaches one at the top of each turn (§9).</li>
+<li><strong>Saves.</strong> Each app, the window included, writes its save (§7.1). What the OS holds and an app wants kept (outsiders' pseudo-consoles, processes and jobs, sockets, open files) is listed in its save and handed across as handles, not recreated, as sessions' in-place move already does. The desktop window is closed and reopened.</li>
+<li><strong>The new process.</strong> The new <code>ix.exe</code> starts, takes the handles and restores each app from its save. Only once every app is restored and answers does the old process exit. If anything fails, the old one carries on (kb <code>ordos-move-moved-means-running</code>). An app that never reaches its stopping spot is restored from its last checkpoint and reported.</li>
+<li><strong>Each app is answered</strong> <code>moved</code> or <code>failed</code>. A failed restore is reported, never silently dropped. The old release's folder is freed once nothing runs from it.</li>
+</ol>
+</li>
+<li><strong>Our pieces never poll each other</strong> (kb <code>ordos-no-polling-between-our-pieces</code>). The world keeps every app's and outsider's output. An environment change is an event, not a move.</li>
+</ul>
+<h3 id="71-saves">7.1 Saves</h3>
+<p>Every app owns a save and a restore (kb <code>c-world-app-save-in-the-language</code>), in ix/save:</p>
+<ul>
+<li><strong>Declared in the language,</strong> as messages are, in the app's own repo: typed fields (bobs-jungle: level, area, position, inventory). The language's generated code packs and reads it. A new build reads an old save: it takes the fields it knows, and new ones start at their defaults. A save is never a copy of memory, because layouts change between builds.</li>
+<li><strong>One save, two uses.</strong> The move uses it, and so does recovery from a crash. An app writes it at a stopping spot after a change.</li>
+<li><strong>Kept in RAM.</strong> Each app's save is a memory-mapped file in the world's state folder (<code>%LOCALAPPDATA%\ix\saves</code> on Windows, <code>$XDG_STATE_HOME/ix/saves</code> elsewhere, from one platform function). Writing it is a memory write with no file call, and the OS writes the pages to disk at its own pace. A crash of the world loses nothing, because the OS holds the pages; only a power cut can lose the last moments. <q class="his">RAM is the proper storage level.</q></li>
+<li><strong>Nothing lost, proven.</strong> Each app's tests save, restore and save again, and the two saves must be identical. They also restore every earlier declaration's save, kept as a test file named by its declaration's hash and never pruned, to prove the new build reads the old ones.</li>
+</ul>
+<h3 id="72-recovery">7.2 Recovery</h3>
+<p>A fault ends the world (§9). The crash handler writes the dump, and the world starts again and restores every app from its last save. Recovery is a promise every app keeps, not a feature some have: <q class="his">It's like apps that design for DR and end up with HA.</q> Outsiders started by the world end with it (kb <code>ordos-container-is-lifetime</code>); at-claude resumes its Claude sessions.</p>
+<h2 id="8-building-ammon">8. Building: Ammon</h2>
+<p>Nelson owns the build: <q class="his">What if the idea that you just ‘build using a compiler’ is itself a very surface-level idea?</q> (kb <code>c-world-build</code>).</p>
+<ul>
+<li><strong>Two repos.</strong><ul>
+<li><strong>Ammon</strong> (<code>romaine-life/ammon</code>, typed <code>ammon</code>) is the engine. It is a toolchain program past the fence, like clang, with no ix-specific code: what ix needs goes in ix/ix's build description, and a need it can't express becomes a general feature of Ammon. It builds itself with one clang command. No make, CMake or ninja.</li>
+<li><strong>ix/ix</strong> holds the world's build description, in C, which Ammon runs.</li>
+</ul>
+</li>
+<li><strong>Content, not time.</strong><ul>
+<li>Every step (compile, generate, link) is keyed on a SHA-256 of its inputs: sources, every header read, flags, and the pinned toolchain's identity. Never timestamps. Its output is cached by that key.</li>
+<li>A change reruns only steps whose inputs changed, plus the link. Ammon reports every step's time and cache hits, so a batch shows where its time went.</li>
+</ul>
+</li>
+<li><strong>Compile units.</strong><ul>
+<li><strong>Everyday builds</strong> (each edit, each batch, each release) are one unity build per component: an edit recompiles its component only, and components compile in parallel.</li>
+<li><strong>Nightly,</strong> the world is also built the sped-up way: one whole-program unit or ThinLTO, later with PGO. The full tests run on it, and it reports its speed and its failures, which are often undefined behaviour that only heavier optimisation exposes.</li>
+<li><strong>Releases ship the everyday build,</strong> the one each batch tested.</li>
+</ul>
+</li>
+<li><strong>Code generation as C build steps:</strong> Unicode tables, the language's messages and accessors, ix/decl's declarations, the apps, the record, the resource and the manifest. The output is compiled into ix.exe. Nothing generated is committed or shipped beside it (kb <code>world-build-makes-nothing</code>).</li>
+<li><strong>The toolchain:</strong><ul>
+<li><strong>clang, pinned by URL and SHA-256.</strong> Every PC and runner builds with exactly it, and an upgrade is a deliberate change. On Windows that's llvm-mingw (<code>x86_64-w64-windows-gnu</code>, UCRT, PDBs through lld).</li>
+<li><strong>GCC compiles the world nightly</strong> as a second opinion with <code>-fanalyzer</code>, so clang-only code is caught the night it appears.</li>
+</ul>
+</li>
+<li><strong>Ammon's test harness ships inside Ammon,</strong> as <code>go test</code> does: <code>TEST()</code>, assertions with values, filters, snapshot tests with golden files, and death tests (kb <code>c-world-test-harness</code>).</li>
+</ul>
+<h2 id="9-writing-world-c">9. Writing world C</h2>
+<p><strong>Memory</strong> (kb <code>c-world-memory-model</code>, <code>c-world-base-library</code>):</p>
+<ul>
+<li>Allocation mirrors the Rust it was ported from: allocate where the Rust created an owned value, free where it dropped one, as tmux's own C does.</li>
+<li>Every allocation goes through ix/base's allocator interface.</li>
+<li><strong>One heap per app,</strong> so an app that corrupts its heap can't jam everyone's allocations, and memory is counted per app.</li>
+<li><strong>A record crosses between apps by pointer,</strong> together with the heap it came from, and the receiver frees it. A free from another thread is deferred to the owning heap (ORD-565).</li>
+<li><strong>What is queued to an app is charged to the receiver,</strong> though the senders' heaps hold it, so a stalled app's backlog counts as its own memory, not the core's.</li>
+<li>Arenas only where a lifetime is already grouped (a frame, a request). More arenas come after birth, where they pay.</li>
+<li><strong>Corruption in one address space is the frontier</strong> (kb <code>c-world-is-one-process</code>). C gives no isolation between apps in one process, so the world stacks its own: the sanitizers in test builds, a heap per app, guard pages around each app's memory, restores that check what they read, and the last two saves kept so a poisoned one falls back. <q class="his">I welcome all these errors… That's why I came to C.</q></li>
+</ul>
+<p><strong>Errors and faults</strong> (kb <code>c-world-errors-and-faults</code>):</p>
+<ul>
+<li>A function that can fail returns a status, declared through <code>STATUS</code> so ignoring it fails the build. Its results go in output parameters, and its detail in a caller's <code>struct error</code>.</li>
+<li>Assertions stay on in release. A fault ends the world: the crash handler writes a dump, and the world restarts and restores (§7.2).</li>
+<li>An app that brings the world down repeatedly is stopped and reported. Poison input is noted before processing and set aside after a crash.</li>
+</ul>
+<p><strong>Concurrency</strong> (kb <code>c-world-concurrency</code>): no async runtime.</p>
+<ul>
+<li>Each app on its own thread, with threads and blocking calls by default.</li>
+<li>An event loop only where the Rust already had one: sessions, and platform's I/O under it.</li>
+<li><strong>Queues into an app have no bound and drop nothing,</strong> so the core never waits. Events (keys, requests) queue. State with only a latest value (a resize, a published frame) is a slot that keeps the newest. The watchdog's deadline for queued work starts when the work is queued, not when it's picked up (ORD-565).</li>
+</ul>
+<p><strong>Hangs are designed out, not timed out</strong> (kb <code>c-world-hangs-designed-out</code>): <q class="his">If something waits forever, it should be fixed in a way that solves the problem everywhere.</q></p>
+<ul>
+<li><strong>Deadlocks can't be written:</strong> each piece of data has one owner, no lock is held while app code runs, and locks are taken in one fixed order.</li>
+<li><strong>The outside world is never blocked on:</strong> a request goes out, and its answer, or the silence at its deadline, arrives as an event.</li>
+<li><strong>The core never waits on an app:</strong> work reaches an app through its queue, and the core reads the last frame an app published (an atomic swap), never a half-drawn one.</li>
+<li><strong>Looping apps declare it.</strong> A waiting loop sleeps in the world's own wait, so it is known to be idle. A busy loop (a game's frames, looper's audio) goes through the world's one top-of-the-loop call each turn, which delivers its keys, its saves and its part in the move.</li>
+<li><strong>The watchdog</strong> is the smoke detector for the one thing architecture can't rule out, an app's own code looping forever (the halting problem). It times a piece of work handed to an app, never an app's life, and asks a busy loop only whether it came back to the top. It is deadline-driven, asleep when nothing is due. A hung app is dumped loudly and comes back from its last save on the next restart; a hung core restarts the world.</li>
+</ul>
+<p><strong>Names</strong> (kb <code>c-world-base-library</code>): every non-static name carries its component's prefix (<code>gtabs_</code>, <code>tui_</code>, <code>decl_</code>). Only ix/base's core types are unprefixed. Everything links into one executable.</p>
+<p><strong>Zones</strong> (kb <code>c-world-zones-and-rules</code>):</p>
+<ul>
+<li><strong>Counter code</strong> reads bytes from outside: pane output, the language's decoding, email, the network, file formats. It is marked <code>// house: counter</code> on line one, and gets the strict rules, nightly fuzzing and, where worth it, Frama-C.</li>
+<li><strong>Kitchen code</strong> is everything else, under the baseline rules and the sanitizers.</li>
+</ul>
+<p><strong>The house rules,</strong> each enforced by the checker (<code>romaine-life/c-checker</code>, on libclang, every rule naming its kb record):</p>
+<ul>
+<li>the allocator interface only;</li>
+<li><code>STATUS</code> on status-returning functions;</li>
+<li>tagged unions read through generated accessors;</li>
+<li>enum switches with every case and no default;</li>
+<li>lengths with every buffer;</li>
+<li>no pointer arithmetic outside marked files;</li>
+<li><code>ckd_*</code> arithmetic on every size in counter code;</li>
+<li>extensions only from the allow-list (cleanup, <code>__builtin_expect</code>, vector types, <code>gnu::format</code>), added only by a kb decision;</li>
+<li>the component prefix;</li>
+<li>the licence file.</li>
+</ul>
+<p><strong>The OS and strangers</strong> (kb <code>c-world-platforms</code>, <code>c-world-strangers-enforced</code>):</p>
+<ul>
+<li>OS calls only in ix/platform, and in one marked <code>// house: os</code> file per small library.</li>
+<li>Through platform, stranger relationships are impossible:<ul>
+<li>outsiders only through the one door (§4.4), and only an outsider's output can be captured;</li>
+<li><code>getenv</code> only for a fixed list;</li>
+<li>no sleep outside platform's timers;</li>
+<li>escape-code literals only in ix/tui's escape backend, sessions and the window;</li>
+<li>shared file paths from one world function;</li>
+<li>apps found through the app table, and outsiders' processes and windows through the door's records, never by name.</li>
+</ul>
+</li>
+<li>Every fact has one owner.</li>
+<li>ORD-166's census finds what exists in the Rust, and each port drops it.</li>
+</ul>
+<p><strong>Text</strong> (kb <code>c-world-unicode</code>):</p>
+<ul>
+<li>UTF-8 everywhere. UTF-16 only at Win32's wide API, through one helper. ANSI calls are refused.</li>
+<li>One pinned Unicode version, the same tables for sessions, the window and every app.</li>
+</ul>
+<p><strong>Declarations</strong> (kb <code>c-world-serialization-and-cli</code>): ix/decl replaces serde and clap.</p>
+<ul>
+<li>A struct is declared once as an X-macro list, giving JSON (yyjson) and TOML (tomlc17).</li>
+<li>Commands declare their flags in a table.</li>
+<li>The same declarations feed help, completions and the command palette (§11).</li>
+</ul>
+<p><strong>Verification,</strong> in layers (kb <code>c-world-verification</code>):</p>
+<ul>
+<li><strong>Every change:</strong> clang with <code>-Wall -Wextra -Werror -Wswitch-enum -pedantic-errors</code>, clang-tidy and the checker.</li>
+<li><strong>Every PR's tests, and after birth every batch's:</strong><ul>
+<li>ASan and UBSan on Windows and Linux;</li>
+<li>LeakSanitizer and ThreadSanitizer on Linux;</li>
+<li>ix/base's live-allocation check on both, with a leaked block's caller named from ASan's allocation stack.</li>
+</ul>
+</li>
+<li><strong>Nightly:</strong> libFuzzer on counter parsers, cross-file analysis, GCC's <code>-fanalyzer</code>, and the sped-up build.</li>
+<li><strong>Where it's worth it:</strong> Frama-C and Cerberus on the counter.</li>
+<li><strong>Every undefined-behaviour finding is written up.</strong> Toolchain rough edges are recorded as anomalies with their workarounds named (kb <code>c-world-toolchain-anomalies</code>).</li>
+</ul>
+<p><strong>Platforms</strong> (kb <code>c-world-platforms</code>): Windows first; Linux builds and tests from the first commit; macOS when wanted.</p>
+<h2 id="10-panes-and-the-tui-library">10. Panes and the TUI library</h2>
+<ul>
+<li><strong>Native panes, now</strong> (kb <code>c-world-native-panes-now</code>, ORD-157 item 1): a world app fills its pane directly with cells, by a call, and gets keys and resizes as messages. A pane draws what it's told, with no special case for any program. Escape codes between our own pieces, §0's escape-code parsing, are gone.</li>
+<li><strong>The world's TUI library, ix/tui,</strong> is a cell buffer with a swappable output backend (kb <code>c-world-panes-tui-conpty</code>). Its native backend is that call. Its escape backend remains for a world program run outside the world.</li>
+<li><strong>Outsiders keep a terminal</strong> (pwsh, bash, a stock CLI typed until the world has it). ix-shell owns showing what it runs: it starts the program in a terminal of its own, turns its output into cells with the world's one terminal-reading library (ix/vt, shared with sessions), and draws them under the prompt.</li>
+</ul>
+<h2 id="11-after-birth-the-shared-terminal">11. After birth: the shared terminal</h2>
+<p>One codebase for the terminal, the shell and the apps means none of them has to guess about another. The design list is ORD-157, and its order is Nelson's:</p>
+<ul>
+<li>native panes (now: §10);</li>
+<li>commands as objects (fold, copy, jump, re-run, exit codes in a gutter);</li>
+<li>records passed between world tools, never OS pipes;</li>
+<li>the prompt and completions as UI;</li>
+<li>full key and mouse input;</li>
+<li>pictures in panes;</li>
+<li>Claude reading command blocks and acting through the language;</li>
+<li>search across everything ever seen;</li>
+<li>one width table and one keymap;</li>
+<li>latency measured end to end;</li>
+<li>UI tests through replicants;</li>
+<li>completions and a command palette from ix/decl's declarations;</li>
+<li>Claude's state as data;</li>
+<li>visibility and focus as messages;</li>
+<li>capabilities as data instead of <code>TERM</code>;</li>
+<li>notifications, progress, titles and the clipboard as messages;</li>
+<li>smart selection;</li>
+<li>restore from declarations.</li>
+</ul>
+<p>Each component's census adds every fact it guesses about another piece, until all are read.</p>
+<h2 id="12-birth-and-delivery">12. Birth and delivery</h2>
+<p>The C world is born by the playbook of the first birth (kb <code>c-world-birth-playbook</code>, <code>c-world-birth-gate</code>):</p>
+<ul>
+<li><strong>Ports land by their own PRs on the C suite.</strong> Each is a best-faith port with its own tests ported as the bar: good, not perfect. There are no recorded comparisons against the Rust.</li>
+<li><strong>Nothing reaches the PCs until anvil is ready and every package is judged ready.</strong></li>
+<li><strong>Then every PC cuts over together,</strong> messy, with no gate and no undoing: <q class="his">Don't protect it like prod; that's part of the ethos of ‘one consumer’.</q></li>
+<li><strong>Defects are found by using it,</strong> and fixed in their components.</li>
+<li><strong>The frozen Rust world gets no work, not even fixes</strong> (kb <code>rust-world-frozen-c-born-whole</code>).</li>
+</ul>
+<h2 id="13-open">13. Open</h2>
+<ul>
+<li>Every foundation is settled (ORD-129's ledger). Defaults taken without weighing are the first to revisit once Nelson is in it: <q class="his">Once I get in and swim around and see the pain points, it's a lot easier to decide what matters to me.</q></li>
+<li>How each remaining guest becomes a resident: ConPTY (ORD-181), ONNX Runtime and the beat model.</li>
+<li>The order of the shared-terminal design list (ORD-157).</li>
+<li>The language of each program outside the world, as each follows into C.</li>
+<li>Corruption in one address space (§9): which of the stacked defences come first, and whether the OS's memory protection keys can fence apps from one another where a platform offers them.</li>
+<li>Which scheduled tasks stay with Windows (elevated, another account, or needed while the world is down) and which become timers in the world.</li>
+</ul>
+  </main>
+</div>
+</body>
+</html>

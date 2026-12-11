@@ -18,6 +18,9 @@ const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
 
 app.get('/health', (_req, res) => res.status(200).send('ok'));
 
+// The world's page was /ordos/ until it took the world's name, ix (SES-722): old links forward.
+app.get(['/ordos', '/ordos/*'], (_req, res) => res.redirect(301, '/ix/'));
+
 app.use(express.static(FRONTEND_DIR));
 
 // fzt-browser's built files, from its npm package (PIPT-32); the rest of /fzh is frontend/fzh.
@@ -37,8 +40,8 @@ app.get('*', (_req, res) => {
 
 // The image's self-test (`--self-test`, run read-only by the web-app suite's image check):
 // every route answers with content, the built ones (/fzh, /diagrams, /string-box, /hearing) included.
-// `--source` checks only what the repo itself serves, for the backend's own test.
-const SOURCE_ROUTES = ['/', '/privacy.html', '/style.css', '/ordos/', '/ordos/style.css', '/unknown/path', '/fzh/fzt.wasm', '/fzh/fzt-web.js'];
+// `--source` checks only what the repo itself serves, for the backend's own test. /ordos/ is followed to /ix/.
+const SOURCE_ROUTES = ['/', '/privacy.html', '/style.css', '/ix/', '/ix/style.css', '/ix/design/', '/ix/design/style.css', '/ordos/', '/unknown/path', '/fzh/fzt.wasm', '/fzh/fzt-web.js'];
 const BUILT_ROUTES = ['/fzh/', '/diagrams/', '/diagrams/fzt', '/string-box/', '/string-box/string-box.glb', '/hearing/'];
 
 async function selfTest(routes) {
