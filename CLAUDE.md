@@ -39,3 +39,7 @@ Nelson, 2026-12-05 (ORD-52), after a portfolio of the ordos effort was put in pl
 ### 2026-12-05
 
 - Added the ordos page at `romaine.life/ordos/` (`frontend/ordos/`, ORD-52): a synopsis, the ordos organization's repos on Forgejo, the philosophy, the phases on the way to ordos and a final-tally table, with its own stylesheet. The homepage is as it was, plus one entry linking it. The page's repo list follows the `ordos/` entries in infra-bootstrap's `tofu/forgejo-repositories.tf`, and every repo listed links to its code: shell and at-app, the two once private, were made public (ORD-53).
+
+### 2026-12-10
+
+- The ordos page is now the ix page (still at `romaine.life/ordos/`; `romaine.life/ix/` is claimed by the open design-document PR #275), SES-722: the world's name is ix, the Rust world is frozen and being ported to C, and the synopsis, repo list (the 99 repos of the ix organization), philosophy, phases and tally say so. Nelson's words are set in his colour (`q.his`, `blockquote.his` with a footer) with spelling, capitals and punctuation corrected and his emphasis in italics (kb quoting-nelson-verbatim). The homepage entry reads "ix".
