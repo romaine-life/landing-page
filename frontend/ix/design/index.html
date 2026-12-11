@@ -61,7 +61,7 @@
 <p><strong>Why one process.</strong> On 2026-12-10 the world stopped being many processes (roles) and became one (kb <code>c-world-is-one-process</code>). The OS's promise is isolation: every app alone in its process, so the machine survives any one of them. The world makes a different promise, recovery: any part may fail, and the whole comes back at ease. <q class="his">What if the whole ecosystem made a promise that it could recover from a crash at ease? And what if the cost of forcing that isolation was a land of strangers?</q> Pieces built alongside one another and running in one process is the strongest guarantee there is that they speak the same language. The world takes over the part of an OS that manages its workloads, and only where it knows something the OS can't; everything else stays with Windows (kb <code>c-world-take-over-os-only-where-world-knows-more</code>): <q class="his">The parts we reinvent, we <em>do</em> reinvent with a clear agenda to do things our way and get value.</q></p>
 <h2 id="1-the-choices-in-one-place">1. The choices in one place</h2>
 <ul>
-<li><strong>ix is one per PC</strong>, and everything in it goes by its own name (tuimail, kb, at-claude), never “ix kb” (kb <code>ordos-how-we-talk</code>, <code>ordos-names-stand-alone</code>).</li>
+<li><strong>ix is one per PC</strong>, and everything in it goes by its own name (tuimail, kb, claude-harness), never “ix kb” (kb <code>ordos-how-we-talk</code>, <code>ordos-names-stand-alone</code>).</li>
 <li><strong>One process, <code>ix.exe</code>.</strong> Every app runs inside it, on its own thread. The only other processes are outsiders and what the OS won't let share the desktop session (§4).</li>
 <li><strong>All of the world's own code is C23, built by clang</strong> (kb <code>c-world-standard-c23</code>, <code>c-world-compiler-clang</code>). On Windows the toolchain is llvm-mingw, and nothing from Visual Studio is involved (kb <code>c-world-windows-abi-mingw</code>).</li>
 <li><strong>The world's pieces are separate repos in the Forgejo organization <code>ix</code>.</strong> No component is primary (kb <code>world-no-primary-component</code>). <code>ix/ix</code> is the wrapper where they meet (§2).</li>
@@ -176,7 +176,7 @@
 <p>The world starts outsiders through one door: <strong><code>platform_run_outsider</code></strong> (kb <code>c-world-strangers-enforced</code>). An OS pipe or socket exists only where an outsider, another PC or a command typed outside the world is at the other end (kb <code>c-world-api-clients-speak-the-api</code>).</p>
 <ul>
 <li><strong>Who may call it:</strong> ix/shell, for a program a person typed (the outside world's tools of the trade), and a short list of named exceptions decided per site (kb <code>c-world-outside-doors</code>). c-checker's outsider list is their record, one line per site with its reason.</li>
-<li><strong>Claude Code:</strong> started only through ix/claude-call (kb <code>world-starts-claude-through-claude-call</code>); at-claude goes through it too.</li>
+<li><strong>Claude Code:</strong> started only through ix/claude-call (kb <code>world-starts-claude-through-claude-call</code>); claude-harness goes through it too.</li>
 <li><strong>What it refuses:</strong> world app names. An app is always a call.</li>
 <li><strong>What it records:</strong> every start, in the door's records. Who the outsiders are has one answer.</li>
 <li><strong>What it does not cover:</strong><ul>
@@ -237,7 +237,7 @@
 <li><strong>Nothing lost, proven.</strong> Each app's tests save, restore and save again, and the two saves must be identical. They also restore every earlier declaration's save, kept as a test file named by its declaration's hash and never pruned, to prove the new build reads the old ones.</li>
 </ul>
 <h3 id="72-recovery">7.2 Recovery</h3>
-<p>A fault ends the world (§9). The crash handler writes the dump, and the world starts again and restores every app from its last save. Recovery is a promise every app keeps, not a feature some have: <q class="his">It's like apps that design for DR and end up with HA.</q> Outsiders started by the world end with it (kb <code>ordos-container-is-lifetime</code>); at-claude resumes its Claude sessions.</p>
+<p>A fault ends the world (§9). The crash handler writes the dump, and the world starts again and restores every app from its last save. Recovery is a promise every app keeps, not a feature some have: <q class="his">It's like apps that design for DR and end up with HA.</q> Outsiders started by the world end with it (kb <code>ordos-container-is-lifetime</code>); claude-harness resumes its Claude sessions.</p>
 <h2 id="8-building-ammon">8. Building: Ammon</h2>
 <p>Nelson owns the build: <q class="his">What if the idea that you just ‘build using a compiler’ is itself a very surface-level idea?</q> (kb <code>c-world-build</code>).</p>
 <ul>
